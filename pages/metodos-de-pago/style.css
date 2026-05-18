@@ -1,0 +1,97 @@
+/* KOT — Métodos de pago (.kot-pay*) | WPCode → fragmento CSS */
+
+.kot-pay {
+  --kot-pay-vino: #7a1230;
+  --kot-pay-text: #3d3438;
+  --kot-pay-muted: rgba(61, 52, 56, 0.72);
+  --kot-pay-line: rgba(122, 18, 48, 0.1);
+  --kot-pay-paper: #fffafb;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(0.5rem, 2vw, 1rem) 0 clamp(2rem, 4vw, 3rem);
+  font-family: inherit;
+  color: var(--kot-pay-text);
+}
+
+.kot-pay *,
+.kot-pay *::before,
+.kot-pay *::after {
+  box-sizing: border-box;
+}
+
+.kot-pay__intro {
+  margin: 0 0 1.75rem;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--kot-pay-muted);
+}
+
+.kot-pay__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 680px) {
+  .kot-pay__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}
+
+.kot-pay__card {
+  padding: 1.25rem 1.15rem;
+  border-radius: 1rem;
+  background: var(--kot-pay-paper);
+  border: 1px solid var(--kot-pay-line);
+  box-shadow: 0 14px 36px rgba(61, 49, 64, 0.06);
+}
+
+.kot-pay__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--kot-pay-vino);
+}
+
+.kot-pay__title::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-top: 0.45rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #76bdc3, rgba(118, 189, 195, 0.35));
+}
+
+.kot-pay__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--kot-pay-text);
+}
+
+.kot-pay__note {
+  margin: 1.75rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--kot-pay-muted);
+}
+
+.kot-pay__link {
+  color: var(--kot-pay-vino);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.kot-pay__link:hover {
+  color: #631027;
+}
+
+.kot-pay__link:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}

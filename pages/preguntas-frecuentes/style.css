@@ -1,0 +1,75 @@
+/* KOT — FAQ (.kot-faq*) | WPCode → CSS solo en páginas que usen el bloque, o global */
+
+.kot-faq {
+  --kot-faq-vino: #7a1230;
+  --kot-faq-text: #3d3438;
+  --kot-faq-muted: rgba(61, 52, 56, 0.72);
+  --kot-faq-line: rgba(122, 18, 48, 0.12);
+  --kot-faq-mint: #76bdc3;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(0.5rem, 2vw, 1rem) 0 clamp(2rem, 4vw, 3rem);
+  font-family: inherit;
+  color: var(--kot-faq-text);
+}
+
+.kot-faq *,
+.kot-faq *::before,
+.kot-faq *::after {
+  box-sizing: border-box;
+}
+
+.kot-faq__intro {
+  margin: 0 0 1.75rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--kot-faq-muted);
+}
+
+.kot-faq__item {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--kot-faq-line);
+}
+
+.kot-faq__item:first-of-type {
+  border-top: 1px solid var(--kot-faq-line);
+}
+
+.kot-faq__q {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--kot-faq-vino);
+}
+
+.kot-faq__a {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--kot-faq-text);
+}
+
+.kot-faq__foot {
+  margin: 1.75rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--kot-faq-muted);
+}
+
+.kot-faq__inline {
+  color: var(--kot-faq-vino);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.kot-faq__inline:hover {
+  color: #631027;
+}
+
+.kot-faq__inline:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}

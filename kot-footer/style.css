@@ -1,0 +1,273 @@
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   KOT — Footer moderno · rejilla 5 col · sin <ul> (Gutenberg / Blocksy)
+   Acento mint #76bdc3 alineado al hero · tipografía inherit
+   Pegar en WPCode → Fragmento de código CSS
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-footer {
+  --kot-ft-vino: #7a1230;
+  --kot-ft-vino-soft: #631027;
+  --kot-ft-mint: #76bdc3;
+  --kot-ft-paper: #ffffff;
+  --kot-ft-subtle: #faf9fa;
+  --kot-ft-heading: #2e2629;
+  --kot-ft-text: #5a5356;
+  --kot-ft-muted: #8a8286;
+  --kot-ft-line: rgba(46, 38, 41, 0.08);
+  --kot-ft-ring: rgba(46, 38, 41, 0.14);
+  --kot-ft-pad-x: clamp(1.15rem, 4vw, 2.75rem);
+
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: inherit;
+  color: var(--kot-ft-text);
+  background: var(--kot-ft-paper);
+  border-top: 1px solid var(--kot-ft-line);
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+.wp-block-html .kot-footer,
+.entry-content .kot-footer {
+  display: block !important;
+}
+
+.kot-footer *,
+.kot-footer *::before,
+.kot-footer *::after {
+  box-sizing: border-box;
+}
+
+.kot-footer__inner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(2.5rem, 5vw, 3.75rem) var(--kot-ft-pad-x) clamp(2rem, 4vw, 2.75rem);
+}
+
+/* —— Rejilla tipo referencia: marca ancha + 4 columnas —— */
+.kot-footer__grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: clamp(2rem, 4vw, 2.75rem) !important;
+  width: 100% !important;
+  align-items: start !important;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .kot-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: clamp(1.25rem, 3vw, 2rem) !important;
+    row-gap: clamp(1.75rem, 3vw, 2.25rem) !important;
+  }
+
+  .kot-footer__brand {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kot-footer__grid {
+    grid-template-columns: minmax(220px, 1.15fr) repeat(4, minmax(0, 1fr)) !important;
+    column-gap: clamp(1.5rem, 3.2vw, 2.85rem) !important;
+    row-gap: 1.5rem !important;
+  }
+}
+
+.kot-footer__brand {
+  width: 100% !important;
+  max-width: 42rem;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.kot-footer__logo-link {
+  display: inline-block;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.kot-footer__logo-link:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.kot-footer__logo-img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(280px, 92vw) !important;
+  max-height: clamp(52px, 12vw, 80px) !important;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.kot-footer__tagline {
+  margin: 1rem 0 0 !important;
+  font-size: 0.94rem !important;
+  line-height: 1.65 !important;
+  color: var(--kot-ft-muted) !important;
+  max-width: 38ch;
+}
+
+.kot-footer__wa {
+  margin: 0.85rem 0 0 !important;
+  font-size: 0.88rem !important;
+}
+
+.kot-footer__wa-link {
+  color: var(--kot-ft-heading) !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.kot-footer__wa-link:hover {
+  color: var(--kot-ft-vino) !important;
+  border-bottom-color: rgba(122, 18, 48, 0.22);
+}
+
+.kot-footer__wa-link:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.kot-footer__socials {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.55rem !important;
+  margin-top: 1.15rem !important;
+}
+
+.kot-footer__soc {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--kot-ft-ring) !important;
+  color: var(--kot-ft-heading) !important;
+  background: var(--kot-ft-paper) !important;
+  text-decoration: none !important;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease !important;
+}
+
+.kot-footer__soc:hover {
+  border-color: rgba(122, 18, 48, 0.35) !important;
+  color: var(--kot-ft-vino) !important;
+  box-shadow: 0 8px 22px rgba(46, 38, 41, 0.06);
+  transform: translateY(-1px);
+}
+
+.kot-footer__soc:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.75);
+  outline-offset: 3px;
+}
+
+.kot-footer__soc-icon {
+  width: 1.05rem !important;
+  height: 1.05rem !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+.kot-footer__soc-icon--stroke {
+  overflow: visible !important;
+}
+
+.kot-footer .kot-footer__col,
+.wp-block-html .kot-footer .kot-footer__col,
+.entry-content .kot-footer .kot-footer__col {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Título + acento (mint como el hero) */
+.kot-footer__title {
+  margin: 0 0 1rem !important;
+  padding: 0 !important;
+  font-size: clamp(0.95rem, 1.6vw, 1.02rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: var(--kot-ft-heading) !important;
+}
+
+.kot-footer__title::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-top: 0.55rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--kot-ft-mint), rgba(118, 189, 195, 0.35));
+}
+
+.kot-footer__stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.62rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.kot-footer__link {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+  color: var(--kot-ft-text) !important;
+  text-decoration: none !important;
+  transition: color 0.18s ease, transform 0.18s ease !important;
+}
+
+.kot-footer__link:hover {
+  color: var(--kot-ft-vino-soft) !important;
+  transform: translateX(2px);
+}
+
+.kot-footer__link:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Franja legal minimal */
+.kot-footer__legal {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.95rem var(--kot-ft-pad-x);
+  background: var(--kot-ft-subtle);
+  color: var(--kot-ft-muted);
+  text-align: center;
+  border-top: 1px solid var(--kot-ft-line);
+}
+
+.kot-footer__copy {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  color: var(--kot-ft-muted);
+}
