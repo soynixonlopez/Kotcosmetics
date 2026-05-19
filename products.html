@@ -1,0 +1,31 @@
+<!--
+  KOT — Productos destacados | products.html
+  CSS: kot-global.css en WPCode (sitio completo, una vez).
+  PHP: kot-products-loop-snippet.php en Code Snippets (descripcion 2 lineas, solo stock).
+-->
+<section class="kot-products-section">
+  <span class="kot-products-decor kot-products-decor--a" aria-hidden="true"></span>
+  <span class="kot-products-decor kot-products-decor--b" aria-hidden="true"></span>
+
+  <div class="kot-products-container">
+    <header class="kot-products-header">
+      <span class="kot-products-badge">
+        <span class="kot-products-badge-dot" aria-hidden="true"></span>
+        Favoritos KOT
+      </span>
+      <h2 class="kot-products-title" id="kot-products-heading">Productos favoritos de nuestra comunidad</h2>
+      <p class="kot-products-subtitle">
+        Descubre skincare coreano seleccionado para hidratar, iluminar y cuidar tu piel todos los días.
+      </p>
+    </header>
+
+    <div class="kot-products-grid woocommerce kot-reveal">
+      <!-- kot-only-instock = solo en stock (PHP). Opcional: visibility="featured" si marcas destacados en WooCommerce -->
+      [products limit="4" columns="4" orderby="popularity" order="DESC" class="kot-only-instock kot-home-grid"]
+    </div>
+
+    <p class="kot-products-footer">
+      <a class="kot-products-all" href="https://kotcosmetics.com/tienda/">Ver todos los productos</a>
+    </p>
+  </div>
+</section>

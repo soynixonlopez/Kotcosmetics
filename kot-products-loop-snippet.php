@@ -84,6 +84,86 @@ function kot_wc_products_shortcode_query_instock_only($query_args, $atts, $type)
 add_filter('woocommerce_shortcode_products_query', 'kot_wc_products_shortcode_query_instock_only', 20, 3);
 
 /**
+ * Si el shortcode pide «featured» y no hay destacados, muestra los más populares en stock.
+ *
+ * @param array  $query_args Argumentos WP_Query.
+ * @param array  $atts       Atributos del shortcode.
+ * @param string $type       Nombre del shortcode.
+ * @return array
+ */
+function kot_wc_products_shortcode_query_featured_fallback($query_args, $atts, $type) {
+	if (empty($atts['visibility']) || 'featured' !== (string) $atts['visibility']) {
+		return $query_args;
+	}
+
+	$featured = wc_get_products(
+		array(
+			'limit'        => 1,
+			'status'       => 'publish',
+			'featured'     => true,
+			'stock_status' => 'instock',
+			'return'       => 'ids',
+		)
+	);
+
+	if (!empty($featured)) {
+		return $query_args;
+	}
+
+	if (!empty($query_args['tax_query']) && is_array($query_args['tax_query'])) {
+		$query_args['tax_query'] = array_values(
+			array_filter(
+				$query_args['tax_query'],
+				static function ($clause) {
+					if (!is_array($clause)) {
+						return true;
+					}
+					if (($clause['taxonomy'] ?? '') !== 'product_visibility') {
+						return true;
+					}
+					$terms = (array) ($clause['terms'] ?? array());
+					return !in_array('featured', $terms, true);
+				}
+			)
+		);
+	}
+
+	if (empty($query_args['orderby'])) {
+		$query_args['orderby'] = 'popularity';
+		$query_args['order']   = 'DESC';
+	}
+
+	return $query_args;
+}
+
+add_filter('woocommerce_shortcode_products_query', 'kot_wc_products_shortcode_query_featured_fallback', 25, 3);
+
+/**
+ * Ejecuta shortcodes WooCommerce dentro del bloque HTML personalizado (Gutenberg).
+ *
+ * @param string $block_content HTML del bloque.
+ * @param array  $block         Datos del bloque.
+ * @return string
+ */
+function kot_wc_render_shortcodes_in_custom_html($block_content, $block) {
+	if (($block['blockName'] ?? '') !== 'core/html') {
+		return $block_content;
+	}
+
+	if (
+		false === strpos($block_content, 'kot-products-section')
+		&& false === strpos($block_content, '[products')
+		&& false === strpos($block_content, '[featured_products')
+	) {
+		return $block_content;
+	}
+
+	return do_shortcode($block_content);
+}
+
+add_filter('render_block', 'kot_wc_render_shortcodes_in_custom_html', 9, 2);
+
+/**
  * Abre el contenedor de botones antes del «Añadir al carrito» de WooCommerce (prioridad típica 10).
  */
 function kot_wc_products_loop_actions_open() {

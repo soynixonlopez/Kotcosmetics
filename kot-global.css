@@ -1,0 +1,6363 @@
+/* =============================================================================
+   KOT COSMETICS — CSS GLOBAL (Home + páginas KOT)
+   WordPress / WPCode: pegar TODO este archivo UNA vez (sitio completo).
+   HTML (home): hero → reasons → marquee → experience → products → community →
+         shipping → routine → whatsapp-cta → kot-footer · floating-wa.html
+   PHP: kot-products-loop-snippet.php
+   ============================================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap");
+
+:root {
+  --kot-font-body: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Lora", Georgia, "Times New Roman", serif;
+  --kot-weight-display: 600;
+  --kot-weight-display-em: 600;
+  --kot-weight-heading: 700;
+  --kot-weight-label: 700;
+  --kot-weight-body: 500;
+  --kot-weight-body-strong: 600;
+  --kot-letter-display: 0.01em;
+  --kot-letter-label: 0.14em;
+  --kot-shadow-elevated: 0 20px 56px rgba(122, 18, 48, 0.07);
+  --kot-shadow-card: 0 8px 32px rgba(61, 49, 64, 0.05);
+  --kot-surface-cream: #faf6f2;
+  --kot-surface-blush: #fffafb;
+  --kot-surface-pure: #ffffff;
+  --kot-border-subtle: rgba(122, 18, 48, 0.08);
+  --kot-border-accent: rgba(122, 18, 48, 0.16);
+  --kot-btn-radius: 2px;
+  --kot-card-radius: 3px;
+  --kot-text-base: clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem);
+  --kot-text-sm: clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem);
+  --kot-text-xs: clamp(0.8125rem, 0.28vw + 0.76rem, 0.9375rem);
+  --kot-text-badge: clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem);
+  --kot-text-btn: clamp(0.875rem, 0.35vw + 0.8rem, 0.96875rem);
+  --kot-text-display: clamp(2rem, 4.2vw, 2.85rem);
+  --kot-text-display-lg: clamp(2.35rem, 5vw, 3.25rem);
+  --kot-leading-body: 1.65;
+  --kot-leading-tight: 1.32;
+  --kot-muted: rgba(53, 42, 46, 0.88);
+  --kot-white: #ffffff;
+  --kot-text: #352a2e;
+  --kot-magenta: #a0213f;
+  --kot-burgundy: #8b1538;
+  --kot-burgundy-soft: #a0213f;
+  --kot-burgundy-deep: #6d1228;
+  --kot-vino: #7a1230;
+  --kot-vino-soft: #631027;
+  --kot-vino-mid: #9c2748;
+  --kot-mint: #76bdc3;
+  --kot-turquoise: #76bdc3;
+  --kot-blue-soft: #cae1e7;
+  --kot-cream: #f6efe0;
+  --kot-pink-soft: #ffe1e3;
+  --kot-pink-hero: #fce8ec;
+  --kot-coral: #e59e96;
+  --kot-paper-blush: #fff5f8;
+  --kot-paper-warm: #fffafb;
+  --kot-wa-green: #25d366;
+  --kot-border: rgba(160, 33, 63, 0.12);
+  --kot-border-strong: rgba(160, 33, 63, 0.14);
+  --kot-line: rgba(160, 33, 63, 0.11);
+  --kot-shadow: 0 30px 60px rgba(160, 33, 63, 0.14);
+  --kot-shadow-soft: 0 12px 38px rgba(61, 49, 64, 0.06);
+  --kot-max: 1180px;
+  --kot-gutter: clamp(1.25rem, 4vw, 2rem);
+  --kot-radius-lg: 4px;
+  --kot-radius-md: 3px;
+  --kot-radius-sm: 2px;
+  --kot-radius-pill: 2px;
+  --kot-r-burgundy: var(--kot-burgundy);
+  --kot-r-burgundy-soft: var(--kot-burgundy-soft);
+  --kot-r-mint: var(--kot-mint);
+  --kot-r-text: var(--kot-text);
+  --kot-r-muted: var(--kot-muted);
+  --kot-p-burgundy: var(--kot-burgundy);
+  --kot-p-burgundy-mid: var(--kot-burgundy-soft);
+  --kot-p-burgundy-deep: var(--kot-burgundy-deep);
+  --kot-p-mint: var(--kot-mint);
+  --kot-p-text: var(--kot-text);
+  --kot-p-muted: var(--kot-muted);
+  --kot-p-rose-border: var(--kot-border-strong);
+  --kot-cm-vino: var(--kot-burgundy);
+  --kot-cm-vino-deep: var(--kot-burgundy-deep);
+  --kot-cm-mint: var(--kot-mint);
+  --kot-cm-text: var(--kot-text);
+  --kot-cm-muted: var(--kot-muted);
+  --kot-cm-line: var(--kot-border);
+  --kot-cm-max: var(--kot-max);
+  --kot-sh-vino: var(--kot-vino);
+  --kot-sh-vino-soft: var(--kot-vino-mid);
+  --kot-sh-ink: var(--kot-text);
+  --kot-sh-gray: #5c5360;
+  --kot-sh-muted: var(--kot-muted);
+  --kot-sh-line: var(--kot-line);
+  --kot-sh-paper: var(--kot-paper-blush);
+  --kot-sh-card: var(--kot-white);
+  --kot-sh-accent: rgba(118, 189, 195, 0.18);
+  --kot-sh-max: var(--kot-max);
+  --kot-rt-burgundy-soft: var(--kot-burgundy-soft);
+  --kot-rt-mint: var(--kot-mint);
+  --kot-rt-text: var(--kot-text);
+  --kot-rt-muted: var(--kot-muted);
+  --kot-rt-line: var(--kot-border);
+  --kot-cta-vino: var(--kot-vino);
+  --kot-cta-vino-mid: var(--kot-burgundy);
+  --kot-cta-vino-deep: #5c0e22;
+  --kot-cta-mint: var(--kot-mint);
+  --kot-cta-bg-img: url("https://kotcosmetics.com/wp-content/uploads/2026/05/ChatGPT-Image-May-18-2026-11_49_44-PM.png");
+  --kot-community-bg-img: url("https://kotcosmetics.com/wp-content/uploads/2026/05/ChatGPT-Image-May-19-2026-01_49_09-AM.png");
+  --kot-cta-max: 760px;
+  --kot-cta-wa: var(--kot-wa-green);
+  --kot-faq-vino: var(--kot-vino);
+  --kot-faq-text: var(--kot-text);
+  --kot-faq-muted: var(--kot-muted);
+  --kot-faq-line: var(--kot-line);
+  --kot-faq-mint: var(--kot-mint);
+  --kot-pay-vino: var(--kot-vino);
+  --kot-pay-text: var(--kot-text);
+  --kot-pay-muted: var(--kot-muted);
+  --kot-pay-line: rgba(122, 18, 48, 0.1);
+  --kot-pay-paper: var(--kot-paper-warm);
+  --kot-ft-vino: var(--kot-vino);
+  --kot-ft-vino-soft: var(--kot-vino-soft);
+  --kot-ft-mint: var(--kot-mint);
+  --kot-ft-paper: var(--kot-white);
+  --kot-ft-subtle: #faf9fa;
+  --kot-ft-heading: #2e2629;
+  --kot-ft-text: #5a5356;
+  --kot-ft-muted: #8a8286;
+  --kot-ft-line: rgba(46, 38, 41, 0.08);
+  --kot-ft-ring: rgba(46, 38, 41, 0.14);
+}
+
+.kot-hero, .kot-reasons-section, .kot-marquee, .kot-experience-section,
+.kot-products-section, .kot-community-section, .kot-shipping-section,
+.kot-routine-section, .kot-cta-section, .kot-footer, .kot-faq, .kot-pay,
+.kot-wa-float-anchor {
+  font-family: var(--kot-font-body);
+  color: var(--kot-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.kot-hero, .kot-hero *, .kot-reasons-section, .kot-reasons-section *,
+.kot-products-section, .kot-products-section *, .kot-community-section, .kot-community-section *,
+.kot-shipping-section, .kot-shipping-section *, .kot-routine-section, .kot-routine-section *,
+.kot-cta-section, .kot-cta-section *, .kot-footer, .kot-footer *,
+.kot-faq, .kot-faq *, .kot-pay, .kot-pay *, .kot-wa-float-anchor, .kot-wa-float-anchor * {
+  box-sizing: border-box;
+}
+
+.kot-reasons-title,
+.kot-products-title,
+.kot-community-title,
+.kot-shipping-heading,
+.kot-routine-heading,
+.kot-cta-title,
+.kot-hero h1.kot-hero__title,
+.kot-reasons-tile__title,
+.kot-community-panel__title,
+.kot-community-highlight__title,
+.kot-shipping-item__title {
+  font-family: var(--kot-font-display);
+  font-weight: var(--kot-weight-display);
+  letter-spacing: var(--kot-letter-display);
+}
+
+.kot-hero__badge, .kot-reasons-badge, .kot-products-badge,
+.kot-community-badge, .kot-shipping-badge {
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-badge);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: var(--kot-letter-label);
+  text-transform: uppercase;
+}
+
+.wp-block-html:has(.kot-hero), .wp-block-group:has(.kot-hero),
+.wp-block-html:has(.kot-reasons-section), .wp-block-html:has(.kot-products-section),
+.wp-block-html:has(.kot-community-section), .wp-block-html:has(.kot-shipping-section),
+.wp-block-html:has(.kot-routine-section), .wp-block-html:has(.kot-cta-section),
+.wp-block-html:has(.kot-footer), .wp-block-html:has(.kot-faq), .wp-block-html:has(.kot-pay) {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.wp-block-html:has(.kot-hero), .wp-block-group:has(.kot-hero) {
+  margin-block-end: 0 !important;
+}
+
+/* ========== HERO ========== */
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   INICIO CSS WORDPRESS â€” KOT HERO / HOME (clases .kot-hero__)
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-hero {
+    --kot-blue-soft: #cae1e7;
+    --kot-turquoise: #76bdc3;
+    --kot-cream: #f6efe0;
+    --kot-pink-soft: #ffe1e3;
+    --kot-coral: #e59e96;
+    --kot-magenta: #a0213f;
+    --kot-white: #ffffff;
+    --kot-text: #3d3140;
+    --kot-muted: rgba(61, 49, 64, 0.78);
+    --kot-border: rgba(160, 33, 63, 0.12);
+    --kot-shadow: 0 30px 60px rgba(160, 33, 63, 0.14);
+    --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --kot-copy-max: min(640px, 100%);
+    --kot-copy-pad-x: clamp(16px, 3vw, 24px);
+    --kot-hero-bg-pos: right center;
+    --kot-hero-min-h: clamp(30rem, 78vh, 48rem);
+    --kot-hero-gutter: clamp(20px, 3.5vw, 48px);
+    --kot-hero-pink: #fce8ec;
+
+    position: relative;
+    overflow-x: clip;
+    overflow-y: visible;
+    isolation: isolate;
+    width: 100%;
+    max-width: 100%;
+    min-height: var(--kot-hero-min-h);
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    padding-top: max(env(safe-area-inset-top, 0px), clamp(32px, 6vw, 96px));
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), clamp(28px, 5vw, 56px));
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    background-color: var(--kot-hero-pink);
+  }
+
+  .kot-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: var(--kot-hero-pink);
+  }
+
+  /* Cubre 100% ancho y alto; srcset entrega hasta 1672px (tamaÃ±o real en WordPress) */
+  .kot-hero__bg-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--kot-hero-bg-pos);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .kot-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      rgba(255, 251, 252, 0.55) 0%,
+      rgba(255, 251, 252, 0.28) 32%,
+      rgba(255, 245, 247, 0.1) 55%,
+      transparent 72%
+    );
+  }
+
+  @media (min-width: 1200px) {
+    .kot-hero {
+      --kot-hero-bg-pos: center center;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .kot-hero {
+      --kot-hero-bg-pos: 72% center;
+    }
+  }
+  
+  @supports not (overflow: clip) {
+    .kot-hero {
+      overflow-x: hidden;
+    }
+  }
+  
+  .kot-hero,
+  .kot-hero * {
+    box-sizing: border-box;
+    font-family: var(--kot-font-body);
+  }
+  
+  .kot-hero__container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: var(--kot-hero-gutter);
+    display: block;
+  }
+  
+  .kot-hero__copy {
+    width: 100%;
+    max-width: var(--kot-copy-max);
+    min-width: 0;
+    padding-inline: var(--kot-copy-pad-x);
+    text-align: left;
+    margin-inline: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .kot-hero {
+      --kot-hero-gutter: clamp(28px, 4.5vw, 72px);
+      --kot-copy-pad-x: 0;
+      --kot-copy-max: min(680px, 58vw);
+    }
+
+    .kot-hero__container {
+      padding-inline: var(--kot-hero-gutter);
+    }
+
+    .kot-hero__copy {
+      margin-inline: 0;
+    }
+
+    .kot-hero__title {
+      font-size: clamp(3.25rem, 5.2vw + 1.1rem, 6.75rem);
+      line-height: 0.98;
+      margin-bottom: clamp(18px, 2.8vw, 28px);
+    }
+
+    .kot-hero__subtitle {
+      max-width: min(62ch, 100%);
+      font-size: clamp(1.05rem, 0.55vw + 0.95rem, 1.32rem);
+      line-height: 1.65;
+      margin-bottom: clamp(26px, 3.5vw, 40px);
+    }
+
+    .kot-hero__badge {
+      font-size: var(--kot-text-badge, 0.8125rem);
+      padding: 12px 20px 12px 15px;
+      margin-bottom: clamp(20px, 3.2vw, 28px);
+    }
+
+    .kot-hero__button {
+      min-height: 52px;
+      padding: 18px 30px;
+      font-size: 1rem;
+    }
+
+    .kot-hero__actions {
+      margin-bottom: clamp(36px, 4vw, 48px);
+      gap: 14px 18px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .kot-hero {
+      --kot-hero-gutter: clamp(48px, 5.5vw, 96px);
+      --kot-copy-max: min(760px, 56vw);
+      --kot-hero-min-h: clamp(32rem, 82vh, 52rem);
+    }
+
+    .kot-hero__title {
+      font-size: clamp(3.75rem, 4.8vw + 1.5rem, 7.5rem);
+    }
+
+    .kot-hero__title-line--accent {
+      font-size: 1.04em;
+    }
+
+    .kot-hero__subtitle {
+      font-size: clamp(1.12rem, 0.45vw + 1rem, 1.4rem);
+    }
+
+    .kot-hero__benefits-eyebrow {
+      font-size: var(--kot-text-xs, 0.8125rem);
+    }
+
+    .kot-hero__benefit-label {
+      font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+    }
+
+    .kot-hero__benefit-icon {
+      width: 46px;
+      height: 46px;
+    }
+
+    .kot-hero__benefit-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+  }
+  
+  .kot-hero__copy > * {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: kot-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  
+  .kot-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: clamp(18px, 3vw, 26px);
+    padding: 11px 18px 11px 14px;
+    max-width: 100%;
+    flex-wrap: wrap;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 252, 253, 0.62) 100%);
+    backdrop-filter: blur(16px);
+    box-shadow:
+      0 14px 36px rgba(61, 49, 64, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    color: var(--kot-magenta);
+    font-size: var(--kot-text-badge, clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem));
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation-delay: 0.05s;
+  }
+  
+  .kot-hero__badge-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--kot-turquoise) 0%, var(--kot-magenta) 100%);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95);
+  }
+  
+  .wp-block-html .kot-hero h1.kot-hero__title,
+  .entry-content .kot-hero h1.kot-hero__title,
+  .kot-hero h1.kot-hero__title,
+  .kot-hero__title .kot-hero__title-line {
+    font-family: var(--kot-font-display);
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  .kot-hero h1.kot-hero__title {
+    margin: 0 0 clamp(18px, 2.8vw, 26px);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw + 1rem, 6.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--kot-text);
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    animation-delay: 0.16s;
+  }
+  
+  .kot-hero__title-line {
+    display: block;
+  }
+  
+  .kot-hero__title-line--accent {
+    margin-top: 0.04em;
+    font-family: var(--kot-font-display);
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    background: linear-gradient(118deg, #891838 0%, var(--kot-magenta) 26%, #4d969c 68%, #3a7a80 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  .kot-hero__subtitle {
+    margin: 0 0 clamp(24px, 3.5vw, 38px);
+    max-width: min(58ch, 100%);
+    padding-left: clamp(14px, 2.5vw, 20px);
+    border-left: 3px solid rgba(118, 189, 195, 0.45);
+    color: var(--kot-muted);
+    font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+    font-weight: 500;
+    line-height: 1.72;
+    animation-delay: 0.28s;
+  }
+  
+  .kot-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    margin-bottom: 32px;
+    justify-content: flex-start;
+    opacity: 0;
+    transform: translateY(22px);
+    animation: kot-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.4s;
+  }
+  
+  .kot-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: min(100%, 188px);
+    min-height: 48px;
+    padding: 17px 26px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    text-decoration: none !important;
+    font-size: var(--kot-text-btn, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    transition:
+      transform 0.28s ease,
+      box-shadow 0.28s ease,
+      background-color 0.28s ease,
+      border-color 0.28s ease,
+      color 0.28s ease;
+  }
+  
+  .kot-hero__button:hover,
+  .kot-hero__button:focus-visible {
+    transform: translateY(-2px);
+    outline: none;
+  }
+  
+  .kot-hero__button--primary {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #941c3d 0%, var(--kot-magenta) 42%, #c44d6f 100%);
+    color: var(--kot-white) !important;
+    box-shadow:
+      0 20px 38px rgba(160, 33, 63, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  
+  .kot-hero__button--primary::after {
+    content: "";
+    position: absolute;
+    inset: -40% -60%;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.14) 48%,
+      rgba(255, 255, 255, 0.22) 50%,
+      rgba(255, 255, 255, 0.08) 52%,
+      transparent 58%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+  }
+  
+  .kot-hero__button--primary:hover::after,
+  .kot-hero__button--primary:focus-visible::after {
+    transform: translateX(100%);
+  }
+  
+  .kot-hero__button--primary:hover,
+  .kot-hero__button--primary:focus-visible {
+    box-shadow: 0 22px 42px rgba(160, 33, 63, 0.3);
+  }
+  
+  .kot-hero__button--secondary {
+    border-color: rgba(118, 189, 195, 0.38);
+    background: rgba(255, 255, 255, 0.52);
+    color: var(--kot-text) !important;
+    backdrop-filter: blur(12px);
+    box-shadow:
+      0 12px 28px rgba(61, 49, 64, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  }
+  
+  .kot-hero__button--secondary:hover,
+  .kot-hero__button--secondary:focus-visible {
+    border-color: rgba(160, 33, 63, 0.18);
+    background: rgba(255, 255, 255, 0.92);
+  }
+  
+  .kot-hero__rule {
+    width: 100%;
+    height: 1px;
+    margin: 0 0 1.35rem;
+    border: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(160, 33, 63, 0.12) 22%,
+      rgba(118, 189, 195, 0.38) 50%,
+      rgba(160, 33, 63, 0.12) 78%,
+      transparent 100%
+    );
+    opacity: 0;
+    transform: translateY(22px);
+    animation: kot-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.46s;
+  }
+  
+  .kot-hero__benefits-bar {
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    opacity: 0;
+    transform: translateY(22px);
+    animation: kot-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.54s;
+  }
+  
+  .kot-hero__benefits-eyebrow {
+    margin: 0 0 clamp(10px, 2vw, 14px);
+    font-size: var(--kot-text-badge, clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem));
+    font-weight: 700;
+    letter-spacing: clamp(0.1em, 1.2vw, 0.18em);
+    text-transform: uppercase;
+    color: rgba(61, 49, 64, 0.42);
+    text-align: center;
+  }
+  
+  .kot-hero__benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 2.4vw, 22px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    opacity: 1;
+    transform: none;
+    animation: none;
+    overflow: visible;
+    align-items: start;
+  }
+  
+  .kot-hero__benefit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: center;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--kot-text);
+    font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    transition: transform 0.25s ease;
+  }
+  
+  .kot-hero__benefit:hover {
+    transform: translateY(-2px);
+  }
+  
+  .kot-hero__benefit-label {
+    max-width: 12ch;
+    font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-wrap: balance;
+  }
+  
+  .kot-hero__benefit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(34px, 7.5vw, 42px);
+    height: clamp(34px, 7.5vw, 42px);
+    flex-shrink: 0;
+    border-radius: 12px;
+    color: var(--kot-magenta);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.95),
+      0 12px 28px rgba(61, 49, 64, 0.09);
+  }
+  
+  .kot-hero__benefit-icon svg {
+    width: clamp(18px, 4.2vw, 21px);
+    height: clamp(18px, 4.2vw, 21px);
+  }
+  
+  .kot-hero__benefit-icon--authentic {
+    background: linear-gradient(145deg, rgba(118, 189, 195, 0.28) 0%, rgba(118, 189, 195, 0.08) 100%);
+    color: #2d7a82;
+  }
+  
+  .kot-hero__benefit-icon--formula {
+    background: linear-gradient(145deg, rgba(160, 33, 63, 0.14) 0%, rgba(229, 158, 150, 0.18) 100%);
+    color: var(--kot-magenta);
+  }
+  
+  .kot-hero__benefit-icon--shipping {
+    background: linear-gradient(145deg, rgba(229, 158, 150, 0.26) 0%, rgba(118, 189, 195, 0.14) 100%);
+    color: #b85a50;
+  }
+  
+  @media (min-width: 768px) {
+    .kot-hero__benefits-eyebrow {
+      text-align: left;
+      margin-bottom: 17px;
+    }
+  
+    .kot-hero__benefit {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: left;
+      gap: 12px;
+      padding: 0;
+    }
+  
+    .kot-hero__benefit-label {
+      max-width: none;
+      text-wrap: balance;
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .kot-hero {
+      --kot-hero-bg-pos: right 32%;
+      --kot-hero-min-h: clamp(26rem, 68vh, 38rem);
+      --kot-hero-gutter: clamp(16px, 4vw, 24px);
+      --kot-copy-pad-x: 0;
+      padding-top: max(env(safe-area-inset-top, 0px), clamp(22px, 5vw, 40px));
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), clamp(14px, 4vw, 32px));
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    .kot-hero__overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 251, 252, 0.82) 0%,
+        rgba(255, 251, 252, 0.58) 45%,
+        rgba(255, 243, 246, 0.28) 78%,
+        transparent 100%
+      );
+    }
+
+    .kot-hero__container {
+      gap: clamp(20px, 5vw, 32px);
+    }
+
+    .kot-hero__copy {
+      text-align: center;
+      margin-inline: auto;
+      max-width: min(34rem, 100%);
+    }
+
+    .kot-hero__badge {
+      margin-inline: auto;
+    }
+
+    .kot-hero__title {
+      font-size: clamp(2.25rem, 9.5vw + 0.35rem, 3.85rem);
+      line-height: 1.08;
+    }
+
+    .kot-hero__subtitle {
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: clamp(18px, 4vw, 24px);
+      border-left: none;
+      padding-left: 0;
+      border-bottom: 3px solid rgba(118, 189, 195, 0.38);
+      padding-bottom: 0.85rem;
+      max-width: min(42ch, 100%);
+      font-size: var(--kot-text-sm, clamp(0.9375rem, 2.8vw, 1.0625rem));
+      line-height: 1.68;
+    }
+
+    .kot-hero__actions {
+      justify-content: center;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .kot-hero__button {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .kot-hero__rule {
+      margin-inline: auto;
+    }
+
+    .kot-hero__benefits-eyebrow {
+      text-align: center;
+    }
+
+    .kot-hero__benefits {
+      gap: clamp(10px, 2.5vw, 14px);
+      justify-items: center;
+    }
+
+    .kot-hero__benefit {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: flex-start;
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .kot-hero {
+      --kot-hero-bg-pos: 92% 24%;
+      --kot-hero-min-h: clamp(24rem, 64vh, 34rem);
+    }
+  }
+
+  @media (max-width: 767px) and (orientation: landscape) {
+    .kot-hero {
+      --kot-hero-bg-pos: 88% center;
+      --kot-hero-min-h: clamp(20rem, 92vh, 28rem);
+    }
+  }
+
+  @keyframes kot-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 639px) {
+    .kot-hero__benefits {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 3vw, 16px);
+      align-items: center;
+    }
+  
+    .kot-hero__benefit {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+    }
+  
+    .kot-hero__benefit-label {
+      max-width: none;
+      letter-spacing: 0.04em;
+    }
+  
+    .kot-hero__benefits-eyebrow {
+      text-align: center;
+      letter-spacing: 0.18em;
+    }
+  
+    .kot-hero__badge {
+      font-size: var(--kot-text-xs, clamp(0.8125rem, 0.28vw + 0.76rem, 0.9375rem));
+      letter-spacing: 0.1em;
+      margin-inline: auto;
+    }
+  
+    .kot-hero__subtitle {
+      margin-inline: auto;
+    }
+  
+    .kot-hero__rule {
+      margin-inline: auto;
+    }
+  }
+  
+  @media (max-height: 480px) and (orientation: landscape) and (min-width: 640px) {
+    .kot-hero {
+      --kot-hero-min-h: clamp(18rem, 100vh, 24rem);
+      --kot-hero-bg-pos: 85% center;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .kot-hero__copy > *,
+    .kot-hero__actions,
+    .kot-hero__rule,
+    .kot-hero__benefits-bar {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  
+    .kot-hero__button,
+    .kot-hero__benefit {
+      transition: none;
+    }
+  }
+
+/* Gutenberg / tema: ancho completo + sin hueco entre Hero y Razones */
+.wp-block-html:has(.kot-hero),
+.wp-block-group:has(.kot-hero) {
+  margin-block-end: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   FIN CSS WORDPRESS â€” KOT HERO / HOME
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+
+/* ========== REASONS ========== */
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   KOT â€” Razones Â· bento interactivo (.kot-reasons-*)
+   TipografÃ­a: Inter + Cormorant (como hero)
+   Pegar en WPCode â†’ Fragmento CSS
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-reasons-section {
+  --kot-r-burgundy: #8b1538;
+  --kot-r-burgundy-soft: #a0213f;
+  --kot-r-mint: #76bdc3;
+  --kot-r-text: #3d3140;
+    --kot-r-muted: var(--kot-muted, rgba(61, 49, 64, 0.78));
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --kot-r-body: var(--kot-font-body);
+  --kot-r-display: var(--kot-font-display);
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2rem) clamp(3.25rem, 8vw, 5.5rem);
+  font-family: var(--kot-r-body);
+  color: var(--kot-r-text);
+  background-color: #fff5f8;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 10%, rgba(118, 189, 195, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 85%, rgba(253, 215, 225, 0.55), transparent 52%),
+    linear-gradient(168deg, #fff8fa 0%, #ffeef3 45%, #fafcfd 100%);
+}
+
+.kot-reasons-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(160, 33, 63, 0.07) 1px, transparent 0),
+    repeating-linear-gradient(
+      -18deg,
+      transparent,
+      transparent 38px,
+      rgba(118, 189, 195, 0.06) 38px,
+      rgba(118, 189, 195, 0.06) 39px
+    );
+  background-size: 18px 18px, 100% 100%;
+}
+
+.kot-reasons-section *,
+.kot-reasons-section *::before,
+.kot-reasons-section *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+.kot-reasons-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.kot-reasons-header {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto clamp(2rem, 4vw, 2.85rem);
+}
+
+.kot-reasons-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.15rem;
+  margin-bottom: 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 33, 63, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--kot-r-burgundy-soft);
+  font-size: var(--kot-text-badge, clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kot-reasons-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--kot-r-mint) 0%, var(--kot-r-burgundy-soft) 100%);
+  flex-shrink: 0;
+}
+
+.kot-reasons-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--kot-r-text);
+}
+
+.kot-reasons-subtitle {
+  margin: 0;
+  font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: var(--kot-r-muted);
+}
+
+.kot-reasons-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2.5vw, 1.35rem);
+}
+
+@media (min-width: 720px) {
+  .kot-reasons-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.1rem, 2vw, 1.45rem);
+  }
+}
+
+@media (min-width: 1080px) {
+  .kot-reasons-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kot-reasons-tile {
+  position: relative;
+  margin: 0;
+  padding: clamp(1.35rem, 3vw, 1.75rem) clamp(1.15rem, 2.5vw, 1.45rem);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 38px rgba(61, 49, 64, 0.06);
+  overflow: hidden;
+  cursor: default;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.kot-reasons-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  background: radial-gradient(circle at 20% 20%, rgba(118, 189, 195, 0.25), transparent 55%);
+}
+
+.kot-reasons-tile:hover,
+.kot-reasons-tile:focus-visible {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(118, 189, 195, 0.45);
+  box-shadow:
+    0 26px 54px rgba(61, 49, 64, 0.11),
+    0 10px 26px rgba(160, 33, 63, 0.09);
+  outline: none;
+}
+
+.kot-reasons-tile:focus-visible {
+  outline: 3px solid rgba(118, 189, 195, 0.55);
+  outline-offset: 3px;
+}
+
+.kot-reasons-tile:hover::before,
+.kot-reasons-tile:focus-visible::before {
+  opacity: 1;
+}
+
+.kot-reasons-tile__num {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  font-family: var(--kot-font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(160, 33, 63, 0.08);
+  user-select: none;
+}
+
+.kot-reasons-tile__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 0.85rem;
+  color: var(--kot-r-burgundy-soft);
+}
+
+.kot-reasons-tile--accent .kot-reasons-tile__icon {
+  background: linear-gradient(145deg, rgba(253, 236, 239, 0.95) 0%, rgba(255, 255, 255, 0.92) 100%);
+  box-shadow: inset 0 0 0 1px rgba(160, 33, 63, 0.08);
+}
+
+.kot-reasons-tile--mint .kot-reasons-tile__icon {
+  background: linear-gradient(145deg, rgba(118, 189, 195, 0.26) 0%, rgba(118, 189, 195, 0.08) 100%);
+  color: #2d6f75;
+  box-shadow: inset 0 0 0 1px rgba(118, 189, 195, 0.28);
+}
+
+.kot-reasons-tile--rose .kot-reasons-tile__icon {
+  background: linear-gradient(145deg, rgba(253, 236, 239, 0.85) 0%, rgba(255, 228, 235, 0.55) 100%);
+  box-shadow: inset 0 0 0 1px rgba(160, 33, 63, 0.1);
+}
+
+.kot-reasons-tile--sky .kot-reasons-tile__icon {
+  background: linear-gradient(145deg, rgba(202, 225, 231, 0.55) 0%, rgba(118, 189, 195, 0.2) 100%);
+  box-shadow: inset 0 0 0 1px rgba(118, 189, 195, 0.22);
+}
+
+.kot-reasons-tile__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.28rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--kot-r-text);
+}
+
+.kot-reasons-tile__text {
+  margin: 0;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: 1.58;
+  color: var(--kot-r-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-reasons-tile {
+    transition: none;
+  }
+
+  .kot-reasons-tile:hover,
+  .kot-reasons-tile:focus-visible {
+    transform: none;
+  }
+
+  .kot-reasons-tile::before {
+    transition: none;
+  }
+}
+
+.wp-block-html:has(.kot-reasons-section),
+.wp-block-group:has(.kot-reasons-section) {
+  margin-block-start: 0 !important;
+  margin-block-end: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+
+/* ========== PRODUCTS ========== */
+/*
+ * KOT â€” Productos destacados | estilos WooCommerce solo dentro de .kot-products-section
+ * Archivo local: kotcosmetics/products/style.css
+ * En WordPress: copiar TODO en Apariencia â†’ Personalizar â†’ CSS adicional
+ */
+
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   INICIO CSS WORDPRESS â€” KOT PRODUCTOS DESTACADOS (solo .kot-products-section)
+   Estilo Â«vitrina editorialÂ» â€” distinto al grid WooCommerce por defecto.
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-products-section {
+  --kot-p-burgundy: #8b1538;
+  --kot-p-burgundy-mid: #a0213f;
+  --kot-p-burgundy-deep: #6d1228;
+  --kot-p-mint: #76bdc3;
+  --kot-p-rose-border: rgba(160, 33, 63, 0.14);
+  --kot-p-text: #3d3140;
+  --kot-p-muted: var(--kot-muted, rgba(61, 49, 64, 0.78));
+  --kot-p-radius: 1.75rem;
+  --kot-p-inner: 1.12rem;
+  --kot-p-well: linear-gradient(152deg, #faf6f7 0%, #f5f0f1 42%, #eef6f7 100%);
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(3rem, 7vw, 5.25rem) clamp(1.25rem, 4vw, 2rem);
+  font-family: var(--kot-font-body);
+  color: var(--kot-p-text);
+  background:
+    radial-gradient(ellipse 78% 58% at 6% 24%, rgba(118, 189, 195, 0.11), transparent 52%),
+    radial-gradient(ellipse 70% 52% at 96% 76%, rgba(253, 236, 239, 0.88), transparent 55%),
+    linear-gradient(175deg, #fffcfc 0%, #faf6f7 40%, #ffffff 100%);
+}
+
+.kot-products-section *,
+.kot-products-section *::before,
+.kot-products-section *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+.kot-products-decor {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+  opacity: 0.38;
+}
+
+.kot-products-decor--a {
+  width: min(340px, 52vw);
+  height: min(340px, 52vw);
+  top: -110px;
+  right: -90px;
+  background: rgba(118, 189, 195, 0.2);
+}
+
+.kot-products-decor--b {
+  width: min(280px, 45vw);
+  height: min(280px, 45vw);
+  bottom: -100px;
+  left: -75px;
+  background: rgba(253, 215, 225, 0.26);
+}
+
+.kot-products-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.kot-products-header {
+  text-align: center;
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.kot-products-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--kot-p-rose-border);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--kot-p-burgundy-mid);
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-badge, clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kot-products-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--kot-p-mint) 0%, var(--kot-p-burgundy-mid) 100%);
+  flex-shrink: 0;
+}
+
+.kot-products-title {
+  margin: 0 0 1rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.75rem, 4vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--kot-p-text);
+}
+
+.kot-products-subtitle {
+  margin: 0;
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: var(--kot-p-muted);
+}
+
+.kot-products-grid {
+  margin-bottom: clamp(2.25rem, 4vw, 3rem);
+}
+
+/* ---------- Rejilla ---------- */
+.kot-products-section .kot-products-grid ul.products {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: clamp(1.4rem, 3.2vw, 2rem) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  clear: both !important;
+}
+
+@media (min-width: 560px) {
+  .kot-products-section .kot-products-grid ul.products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kot-products-section .kot-products-grid ul.products {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(1.5rem, 2.4vw, 1.85rem) !important;
+  }
+}
+
+.kot-products-section .kot-products-grid ul.products::before,
+.kot-products-section .kot-products-grid ul.products::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ---------- Tarjeta: marco exterior limpio ---------- */
+.kot-products-section .kot-products-grid ul.products li.product {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(0.65rem, 1.8vw, 0.85rem) !important;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--kot-p-radius);
+  border: 1px solid rgba(160, 33, 63, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 10px 36px rgba(61, 49, 64, 0.045),
+    0 2px 8px rgba(160, 33, 63, 0.035);
+  overflow: hidden;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s ease,
+    border-color 0.42s ease,
+    background 0.42s ease;
+}
+
+.kot-products-section .kot-products-grid ul.products li.product:hover {
+  transform: translateY(-6px);
+  background: #ffffff;
+  border-color: rgba(118, 189, 195, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 24px 52px rgba(61, 49, 64, 0.085),
+    0 8px 22px rgba(160, 33, 63, 0.06);
+}
+
+/* ---------- Imagen: cubre todo el recuadro (object-fit: cover) ---------- */
+.kot-products-section .kot-products-grid li.product > figure:first-child,
+.kot-products-section .kot-products-grid li.product > a.woocommerce-LoopProduct-link:first-child,
+.kot-products-section .kot-products-grid li.product > a.woocommerce-loop-product__link:first-child {
+  flex-shrink: 0;
+  margin: 0 !important;
+  border-radius: var(--kot-p-inner);
+  overflow: hidden;
+  background: var(--kot-p-well);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  aspect-ratio: 1;
+  display: flex !important;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0 !important;
+}
+
+.kot-products-section .kot-products-grid li.product .woocommerce-LoopProduct-link,
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-product__link {
+  text-decoration: none !important;
+}
+
+.kot-products-section .kot-products-grid li.product > figure:first-child a {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.kot-products-section .kot-products-grid li.product > figure:first-child img,
+.kot-products-section .kot-products-grid li.product > a:first-child img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  margin: 0 auto !important;
+  border-radius: 0 !important;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kot-products-section .kot-products-grid li.product:hover > figure:first-child img,
+.kot-products-section .kot-products-grid li.product:hover > a:first-child img {
+  transform: scale(1.06);
+}
+
+/* Si hay segundo enlace solo para tÃ­tulo (markup tÃ­pico WC) */
+.kot-products-section .kot-products-grid li.product > a.woocommerce-loop-product__link:not(:first-child) img {
+  display: none !important;
+}
+
+/* ---------- TipografÃ­a producto ---------- */
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-product__title,
+.kot-products-section .kot-products-grid li.product h2.woocommerce-loop-product__title {
+  margin: 0 !important;
+  padding: clamp(1rem, 2.4vw, 1.15rem) clamp(0.35rem, 1vw, 0.5rem) 0.35rem !important;
+  font-family: var(--kot-font-body) !important;
+  font-size: clamp(1rem, 1.35vw, 1.125rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.4 !important;
+  color: var(--kot-p-text) !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  overflow: hidden !important;
+  min-height: calc(2 * 1.38em);
+  word-break: break-word;
+}
+
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-product__title:hover {
+  color: var(--kot-p-burgundy-mid) !important;
+}
+
+/* Ocultar categorÃ­as / leyendas / pie de tarjeta (Blocksy + WC + extras) */
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-product__categories,
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-product__categories *,
+.kot-products-section .kot-products-grid li.product .product-meta,
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-product__subtitle,
+.kot-products-section .kot-products-grid li.product .posted_in,
+.kot-products-section .kot-products-grid li.product .posted-in,
+.kot-products-section .kot-products-grid li.product .product-categories,
+.kot-products-section .kot-products-grid li.product .loop-product-categories,
+.kot-products-section .kot-products-grid li.product .ct-product-categories,
+.kot-products-section .kot-products-grid li.product .ct-product-subtitle,
+.kot-products-section .kot-products-grid li.product .ct-woo-card-extra,
+.kot-products-section .kot-products-grid li.product .ct-product-taxonomies,
+.kot-products-section .kot-products-grid li.product .product-taxonomies,
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-product__tags,
+.kot-products-section .kot-products-grid li.product footer,
+.kot-products-section .kot-products-grid li.product .entry-footer,
+.kot-products-section .kot-products-grid li.product .product-list-meta,
+.kot-products-section .kot-products-grid li.product .product-category,
+.kot-products-section .kot-products-grid li.product .product-brand,
+.kot-products-section .kot-products-grid li.product .wp-block-woocommerce-product-collection,
+.kot-products-section .kot-products-grid li.product [class*="taxonomies"],
+.kot-products-section .kot-products-grid li.product [class*="category-label"],
+.kot-products-section .kot-products-grid li.product [class*="product_cat"]:not(.price):not(.button),
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-product__link ~ .woocommerce-loop-product__categories {
+  display: none !important;
+}
+
+/* Leyendas numeradas tipo Â«1. LIMPIADOR EN ACEITEâ€¦Â» (chips del tema / plugins) */
+.kot-products-section .kot-products-grid li.product [class*="product-chip"],
+.kot-products-section .kot-products-grid li.product [class*="product-label"],
+.kot-products-section .kot-products-grid li.product [class*="loop-meta"],
+.kot-products-section .kot-products-grid li.product [class*="loop_meta"],
+.kot-products-section .kot-products-grid li.product [class*="wc-loop"],
+.kot-products-section .kot-products-grid li.product .wcboost-products-list__item-meta,
+.kot-products-section .kot-products-grid li.product .jet-woo-builder-product-meta,
+.kot-products-section .kot-products-grid li.product .gw-counter,
+.kot-products-section .kot-products-grid li.product .woocommerce-loop-item__meta {
+  display: none !important;
+}
+
+/* Todo lo que sigue al precio y no son los botones KOT (chips / categorÃ­as debajo del precio) */
+.kot-products-section .kot-products-grid li.product .price ~ *:not(.kot-products-card-actions),
+.kot-products-section .kot-products-grid li.product span.price ~ *:not(.kot-products-card-actions) {
+  display: none !important;
+}
+
+/* Cualquier bloque colgando despuÃ©s de los botones (temas que imprimen meta al final del <li>) */
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions ~ * {
+  display: none !important;
+}
+
+/* Dentro del contenedor de acciones: oculta meta del tema; no ocultar WC (aÃ±adir al carrito / tipos de producto) */
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions > *:not(.kot-products-details-link):not(form):not(.add_to_cart_button):not([href*="add-to-cart"]):not(a[class*="product_type_"]):not(button.single_add_to_cart_button) {
+  display: none !important;
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions form.cart {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions form.cart .button {
+  width: 100% !important;
+}
+
+/* Si el tema usa formulario en bucle, apilar en una columna */
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions:has(form.cart) {
+  grid-template-columns: 1fr;
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions > .button.loading,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions > a.ajax_add_to_cart.add_to_cart_button,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions > a.add_to_cart_button,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions > a[href*="add-to-cart"],
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions > a[class*="product_type_"] {
+  display: inline-flex !important;
+}
+
+.kot-products-section .kot-products-grid li.product p.kot-products-loop-desc {
+  margin: 0 !important;
+  padding: 0 clamp(0.35rem, 1vw, 0.5rem) 0.55rem !important;
+  font-family: var(--kot-font-body) !important;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 1.15vw, 1.0625rem)) !important;
+  font-weight: 400 !important;
+  line-height: 1.58 !important;
+  color: var(--kot-p-muted) !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  overflow: hidden !important;
+  word-break: break-word;
+  min-height: calc(2 * 1.55em);
+  max-height: calc(2 * 1.55em);
+}
+
+.kot-products-section .kot-products-grid li.product .star-rating {
+  margin: 0.1rem clamp(0.35rem, 1vw, 0.5rem) 0 !important;
+  font-size: var(--kot-text-xs, 0.8125rem) !important;
+  color: #b8942e;
+  opacity: 0.9;
+}
+
+/* Precio + separador editorial */
+.kot-products-section .kot-products-grid li.product .price {
+  display: block !important;
+  margin: 0 !important;
+  margin-top: 0.25rem !important;
+  padding: 0.65rem clamp(0.35rem, 1vw, 0.5rem) 0.5rem !important;
+  border-top: 1px solid rgba(160, 33, 63, 0.07);
+  font-family: var(--kot-font-body) !important;
+  font-size: clamp(1.125rem, 1.75vw, 1.3125rem) !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em !important;
+  color: var(--kot-p-burgundy-mid) !important;
+}
+
+.kot-products-section .kot-products-grid li.product .price del {
+  color: rgba(139, 106, 118, 0.72) !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+  font-size: 0.74em !important;
+  margin-right: 0.45rem;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.kot-products-section .kot-products-grid li.product .price ins {
+  text-decoration: none !important;
+  color: var(--kot-p-burgundy) !important;
+}
+
+/* Contenedor: AÃ±adir al carrito + Detalles */
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: calc(100% - clamp(1.3rem, 3.6vw, 1.7rem)) !important;
+  margin-top: auto !important;
+  margin-left: clamp(0.65rem, 1.8vw, 0.85rem) !important;
+  margin-right: clamp(0.65rem, 1.8vw, 0.85rem) !important;
+  margin-bottom: clamp(0.65rem, 1.8vw, 0.85rem) !important;
+}
+
+@media (max-width: 420px) {
+  .kot-products-section .kot-products-grid li.product .kot-products-card-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions .add_to_cart_button,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions a[href*="add-to-cart"],
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions a[class*="product_type_"].button,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions .kot-products-details-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0.72rem 0.85rem !important;
+  border-radius: 999px !important;
+  font-family: var(--kot-font-body) !important;
+  font-size: var(--kot-text-btn, clamp(0.8125rem, 1vw, 0.9rem)) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  line-height: 1.25 !important;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.28s ease !important;
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions .add_to_cart_button,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions a[href*="add-to-cart"]:not(.kot-products-details-link),
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions a[class*="product_type_"].button:not(.kot-products-details-link) {
+  border: 1.5px solid transparent !important;
+  background: linear-gradient(148deg, #9b1e42 0%, var(--kot-p-burgundy-mid) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(160, 33, 63, 0.18) !important;
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions .add_to_cart_button:hover,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions a[href*="add-to-cart"]:not(.kot-products-details-link):hover,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions a[class*="product_type_"].button:not(.kot-products-details-link):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(160, 33, 63, 0.24) !important;
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions .kot-products-details-link {
+  border: 1.5px solid rgba(160, 33, 63, 0.35) !important;
+  background: transparent !important;
+  color: var(--kot-p-burgundy-mid) !important;
+  box-shadow: none !important;
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions .kot-products-details-link:hover {
+  background: rgba(160, 33, 63, 0.06) !important;
+  border-color: rgba(118, 189, 195, 0.45) !important;
+  color: var(--kot-p-burgundy-deep) !important;
+  transform: translateY(-2px);
+}
+
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions .add_to_cart_button:focus,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions a[href*="add-to-cart"]:not(.kot-products-details-link):focus,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions a[class*="product_type_"].button:not(.kot-products-details-link):focus,
+.kot-products-section .kot-products-grid li.product .kot-products-card-actions .kot-products-details-link:focus {
+  outline: 2px solid rgba(118, 189, 195, 0.55);
+  outline-offset: 3px;
+}
+
+.kot-products-section .kot-products-grid li.product.outofstock .kot-products-card-actions {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Oferta + stock: sin bloque negro duro */
+.kot-products-section .kot-products-grid li.product span.onsale {
+  top: 1rem !important;
+  left: 1rem !important;
+  right: auto !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  padding: 0.4rem 0.75rem !important;
+  border-radius: 999px !important;
+  font-family: var(--kot-font-body) !important;
+  font-size: var(--kot-text-badge, 0.75rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+  background: rgba(255, 252, 253, 0.97) !important;
+  color: var(--kot-p-burgundy-mid) !important;
+  border: 1px solid rgba(253, 182, 196, 0.55) !important;
+  box-shadow: 0 4px 16px rgba(61, 49, 64, 0.07);
+}
+
+.kot-products-section .kot-products-grid li.product .wc-forward,
+.kot-products-section .kot-products-grid li.product .added_to_cart {
+  display: none !important;
+}
+
+.kot-products-footer {
+  margin: 0;
+  text-align: center;
+}
+
+.kot-products-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.82rem 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 33, 63, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--kot-p-text) !important;
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-btn, clamp(0.875rem, 0.35vw + 0.8rem, 0.96875rem));
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none !important;
+  box-shadow: 0 6px 22px rgba(61, 49, 64, 0.05);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.28s ease,
+    box-shadow 0.3s ease;
+}
+
+.kot-products-all:hover {
+  border-color: rgba(118, 189, 195, 0.5);
+  background: #ffffff;
+  color: var(--kot-p-burgundy-mid) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 38px rgba(61, 49, 64, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-products-section .kot-products-grid li.product,
+  .kot-products-section .kot-products-grid li.product > figure:first-child img,
+  .kot-products-section .kot-products-grid li.product > a:first-child img,
+  .kot-products-section .kot-products-grid li.product .kot-products-card-actions .add_to_cart_button,
+  .kot-products-section .kot-products-grid li.product .kot-products-card-actions a[href*="add-to-cart"]:not(.kot-products-details-link),
+  .kot-products-section .kot-products-grid li.product .kot-products-card-actions a[class*="product_type_"].button:not(.kot-products-details-link),
+  .kot-products-section .kot-products-grid li.product .kot-products-card-actions .kot-products-details-link,
+  .kot-products-all {
+    transition: none !important;
+  }
+
+  .kot-products-section .kot-products-grid li.product:hover {
+    transform: none;
+  }
+
+  .kot-products-section .kot-products-grid li.product:hover > figure:first-child img,
+  .kot-products-section .kot-products-grid li.product:hover > a:first-child img {
+    transform: none;
+  }
+}
+
+.wp-block-html:has(.kot-products-section),
+.wp-block-group:has(.kot-products-section) {
+  margin-block-start: 0 !important;
+  margin-block-end: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   FIN CSS WORDPRESS â€” KOT PRODUCTOS DESTACADOS
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+
+/* ========== COMMUNITY ========== */
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   KOT â€” Comunidad (.kot-community-*)
+   PatrÃ³n de marca Â· tipografÃ­a alineada al sitio
+   Pegar en WPCode â†’ Fragmento CSS
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-community-section {
+  --kot-cm-vino: #8b1538;
+  --kot-cm-vino-deep: #6d1228;
+  --kot-cm-mint: #76bdc3;
+  --kot-cm-text: #3d3140;
+    --kot-cm-muted: var(--kot-muted, rgba(61, 49, 64, 0.78));
+  --kot-cm-line: rgba(160, 33, 63, 0.12);
+  --kot-cm-max: 1180px;
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --kot-cm-body: var(--kot-font-body);
+  --kot-cm-display: var(--kot-font-display);
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(3.25rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 2rem);
+  font-family: var(--kot-cm-body);
+  color: var(--kot-cm-text);
+  background-color: #fff6f9;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 15% 12%, rgba(253, 236, 239, 0.95), transparent 58%),
+    radial-gradient(ellipse 65% 50% at 92% 72%, rgba(118, 189, 195, 0.22), transparent 55%),
+    linear-gradient(178deg, #ffffff 0%, #fff5f8 46%, #fafdfe 100%);
+}
+
+.kot-community-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 34px,
+      rgba(160, 33, 63, 0.045) 34px,
+      rgba(160, 33, 63, 0.045) 35px
+    ),
+    repeating-linear-gradient(
+      -35deg,
+      transparent,
+      transparent 52px,
+      rgba(118, 189, 195, 0.055) 52px,
+      rgba(118, 189, 195, 0.055) 53px
+    ),
+    radial-gradient(circle at 1px 1px, rgba(160, 33, 63, 0.055) 1px, transparent 0);
+  background-size:
+    100% 100%,
+    100% 100%,
+    22px 22px;
+}
+
+.kot-community-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.kot-community-section *,
+.kot-community-section *::before,
+.kot-community-section *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+.kot-community-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--kot-cm-max);
+  margin: 0 auto;
+}
+
+.kot-community-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: center;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border-radius: clamp(1.35rem, 3vw, 1.85rem);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 250, 252, 0.78) 100%);
+  box-shadow:
+    0 28px 60px rgba(61, 49, 64, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+@media (min-width: 960px) {
+  .kot-community-shell {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
+    padding: clamp(2rem, 4vw, 2.75rem) clamp(2rem, 4vw, 2.85rem);
+  }
+}
+
+.kot-community-copy {
+  max-width: 34rem;
+}
+
+.kot-community-badge {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--kot-cm-line);
+  background: rgba(255, 255, 255, 0.92);
+  font-size: var(--kot-text-badge, clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kot-cm-vino);
+}
+
+.kot-community-title {
+  margin: 0 0 1.05rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(2.15rem, 4.8vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--kot-cm-text);
+}
+
+.kot-community-lead {
+  margin: 0 0 1.75rem;
+  font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: var(--kot-cm-muted);
+}
+
+.kot-community-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.85rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(148deg, var(--kot-cm-vino-deep) 0%, var(--kot-cm-vino) 100%);
+  color: #ffffff !important;
+  font-size: var(--kot-text-btn, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  box-shadow: 0 14px 34px rgba(139, 21, 56, 0.28);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    filter 0.28s ease;
+}
+
+.kot-community-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 18px 42px rgba(109, 18, 40, 0.32);
+}
+
+.kot-community-btn:focus-visible {
+  outline: 3px solid rgba(118, 189, 195, 0.55);
+  outline-offset: 3px;
+}
+
+.kot-community-btn__ico {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.kot-community-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+@media (min-width: 520px) {
+  .kot-community-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.kot-community-panel {
+  position: relative;
+  margin: 0;
+  padding: clamp(1.15rem, 2.5vw, 1.45rem);
+  border-radius: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.97) 0%, rgba(253, 241, 245, 0.65) 100%);
+  box-shadow: 0 10px 28px rgba(61, 49, 64, 0.05);
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.kot-community-panel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(180deg, var(--kot-cm-mint) 0%, var(--kot-cm-vino) 100%);
+  opacity: 0.85;
+}
+
+.kot-community-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(118, 189, 195, 0.38);
+  box-shadow: 0 18px 44px rgba(61, 49, 64, 0.09);
+}
+
+.kot-community-panel__tag {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  font-family: var(--kot-font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: rgba(160, 33, 63, 0.14);
+}
+
+.kot-community-panel__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.12rem, 2vw, 1.28rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--kot-cm-text);
+}
+
+.kot-community-panel__text {
+  margin: 0;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: 1.55;
+  color: var(--kot-cm-muted);
+}
+
+.kot-community-note {
+  margin: clamp(2rem, 4vw, 2.75rem) auto 0;
+  text-align: center;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(61, 52, 56, 0.48);
+  max-width: 36rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-community-btn,
+  .kot-community-panel {
+    transition: none;
+  }
+
+  .kot-community-btn:hover,
+  .kot-community-panel:hover {
+    transform: none;
+  }
+}
+
+.wp-block-html:has(.kot-community-section),
+.wp-block-group:has(.kot-community-section) {
+  margin-block-start: 0 !important;
+  margin-block-end: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+
+/* ========== SHIPPING ========== */
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   KOT â€” EnvÃ­os y beneficios | estilo editorial (distinto a Razones / Productos)
+   Pegar en WPCode â†’ CSS adicional
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-shipping-section {
+  --kot-sh-vino: #7a1230;
+  --kot-sh-vino-soft: #9c2748;
+  --kot-sh-ink: #3d3140;
+  --kot-sh-gray: #5c5360;
+    --kot-sh-muted: var(--kot-muted, rgba(61, 49, 64, 0.78));
+  --kot-sh-line: rgba(160, 33, 63, 0.11);
+  --kot-sh-paper: #fff5f8;
+  --kot-sh-card: #ffffff;
+  --kot-sh-accent: rgba(118, 189, 195, 0.18);
+  --kot-sh-max: 1180px;
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --kot-sh-font: var(--kot-font-body);
+  --kot-sh-display: var(--kot-font-display);
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(1.25rem, 4vw, 2rem);
+  font-family: var(--kot-sh-font);
+  color: var(--kot-sh-ink);
+  background-color: var(--kot-sh-paper);
+}
+
+.kot-shipping-section *,
+.kot-shipping-section *::before,
+.kot-shipping-section *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+/* Textura puntos + franja vertical (no blur ni gradientes tipo otras secciones) */
+.kot-shipping-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 10% 15%, rgba(253, 215, 225, 0.55), transparent 58%),
+    radial-gradient(ellipse 55% 40% at 95% 88%, rgba(118, 189, 195, 0.18), transparent 55%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 1px 1px, rgba(160, 33, 63, 0.055) 1px, transparent 0);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    16px 16px;
+  opacity: 1;
+}
+
+.kot-shipping-backdrop::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(5vw, 3.25rem);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(118, 189, 195, 0.14) 28%,
+    rgba(160, 33, 63, 0.06) 70%,
+    transparent 100%
+  );
+}
+
+.kot-shipping-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--kot-sh-max);
+  margin: 0 auto;
+}
+
+/* Cabecera alineada a la izquierda (contrasta con el centro de Razones / Productos) */
+.kot-shipping-intro {
+  max-width: 38rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3rem);
+  text-align: left;
+}
+
+.kot-shipping-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.1rem;
+  font-size: var(--kot-text-badge, clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem));
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--kot-sh-vino-soft);
+}
+
+.kot-shipping-eyebrow__rule {
+  display: block;
+  width: 2.35rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--kot-sh-vino), rgba(118, 189, 195, 0.65));
+  border-radius: 2px;
+}
+
+.kot-shipping-heading {
+  margin: 0 0 0.95rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--kot-sh-ink);
+}
+
+.kot-shipping-lead {
+  margin: 0;
+  font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+  line-height: 1.65;
+  color: var(--kot-sh-muted);
+}
+
+/* Tablero: lÃ­nea superior fina tipo mesa editorial */
+.kot-shipping-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--kot-sh-line);
+}
+
+@media (min-width: 600px) {
+  .kot-shipping-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: none;
+    gap: clamp(0.85rem, 2vw, 1.1rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .kot-shipping-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1rem);
+  }
+}
+
+/* Tarjeta: borde fino, sin sombra por defecto; barra lateral en lugar de lÃ­nea superior */
+.kot-shipping-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: start;
+  gap: 0.95rem 1.05rem;
+  margin: 0;
+  padding: clamp(1.35rem, 2.8vw, 1.65rem);
+  background: var(--kot-sh-card);
+  border: 1px solid var(--kot-sh-line);
+  border-radius: 0.85rem;
+  box-shadow: none;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+@media (max-width: 599px) {
+  .kot-shipping-item {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+  }
+
+  .kot-shipping-item:first-child {
+    border-top: 1px solid var(--kot-sh-line);
+  }
+}
+
+.kot-shipping-item__rail {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  width: 4px;
+  align-self: stretch;
+  min-height: 3rem;
+  margin-top: 0.15rem;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--kot-sh-vino-soft) 0%, rgba(122, 18, 48, 0.35) 100%);
+  opacity: 0.85;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.kot-shipping-item__glyph {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--kot-sh-line);
+  border-radius: 0.55rem;
+  color: var(--kot-sh-gray);
+  background: rgba(255, 255, 255, 0.88);
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.kot-shipping-item__ico {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.kot-shipping-item__body {
+  grid-column: 3;
+  grid-row: 1 / span 3;
+  min-width: 0;
+}
+
+@media (min-width: 600px) {
+  .kot-shipping-item {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .kot-shipping-item__rail {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  .kot-shipping-item__glyph {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .kot-shipping-item__body {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    padding-top: 0.35rem;
+  }
+}
+
+.kot-shipping-item__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--kot-sh-font);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--kot-sh-ink);
+}
+
+.kot-shipping-item__text {
+  margin: 0 0 0.8rem;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: 1.58;
+  color: var(--kot-sh-muted);
+}
+
+.kot-shipping-item__tag {
+  display: inline-block;
+  padding: 0.32rem 0.62rem;
+  font-size: var(--kot-text-badge, clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem));
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--kot-sh-vino);
+  background: var(--kot-sh-accent);
+  border-radius: 0.35rem;
+}
+
+.kot-shipping-item:hover .kot-shipping-item__rail {
+  opacity: 1;
+}
+
+.kot-shipping-note {
+  margin: clamp(2rem, 3.5vw, 2.5rem) 0 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--kot-sh-line);
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: 1.58;
+  color: var(--kot-sh-muted);
+  max-width: 42rem;
+}
+
+@media (min-width: 768px) {
+  .kot-shipping-note {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-shipping-item,
+  .kot-shipping-item__glyph {
+    transition: none;
+  }
+
+  .kot-shipping-item:hover {
+    transform: none;
+  }
+}
+
+.wp-block-html:has(.kot-shipping-section),
+.wp-block-group:has(.kot-shipping-section) {
+  margin-block-start: 0 !important;
+  margin-block-end: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   FIN CSS â€” KOT ENVÃOS (estilo editorial)
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+
+/* ========== ROUTINE ========== */
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   INICIO CSS WORDPRESS â€” KOT RUTINA COREANA (clases .kot-routine-*)
+   TipografÃ­a y paleta alineadas con .kot-reasons-* / tema Blocksy (inherit).
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-routine-section {
+  --kot-rt-burgundy-soft: #a0213f;
+  --kot-rt-mint: #76bdc3;
+  --kot-rt-text: #3d3140;
+    --kot-rt-muted: var(--kot-muted, rgba(61, 49, 64, 0.78));
+  --kot-rt-line: rgba(160, 33, 63, 0.12);
+  --kot-rt-face-radius: 1rem;
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2rem);
+  font-family: var(--kot-font-body);
+  background:
+    radial-gradient(ellipse 65% 50% at 8% 18%, rgba(118, 189, 195, 0.12), transparent 52%),
+    radial-gradient(ellipse 60% 48% at 92% 82%, rgba(253, 236, 239, 0.65), transparent 55%),
+    linear-gradient(165deg, #fffefb 0%, #faf8f7 45%, #ffffff 100%);
+}
+
+.kot-routine-section *,
+.kot-routine-section *::before,
+.kot-routine-section *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+.kot-routine-header {
+  position: relative;
+  z-index: 1;
+  max-width: 46rem;
+  margin: 0 auto clamp(2rem, 4vw, 2.75rem);
+  text-align: center;
+}
+
+.kot-routine-heading {
+  margin: 0 0 1rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--kot-rt-text);
+}
+
+.kot-routine-note {
+  margin: 0;
+  font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: var(--kot-rt-muted);
+}
+
+.kot-routine-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+@media (min-width: 520px) {
+  .kot-routine-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .kot-routine-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.35rem);
+  }
+}
+
+.kot-routine-link {
+  display: block;
+  margin: 0;
+  padding: clamp(0.4rem, 1.2vw, 0.65rem);
+  border-radius: 1rem;
+  text-decoration: none !important;
+  color: inherit !important;
+  outline: none;
+  transition: background-color 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kot-routine-link:hover,
+.kot-routine-link:focus-visible {
+  background-color: rgba(253, 236, 239, 0.45);
+}
+
+.kot-routine-link:focus-visible {
+  box-shadow: 0 0 0 3px rgba(118, 189, 195, 0.4);
+}
+
+.kot-routine-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: min(36vw, 200px);
+  padding: clamp(0.45rem, 1.5vw, 0.65rem);
+  border-radius: var(--kot-rt-face-radius);
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 10px 32px rgba(61, 49, 64, 0.06),
+    0 2px 8px rgba(160, 33, 63, 0.04);
+  transition:
+    box-shadow 0.22s ease,
+    transform 0.22s ease,
+    border-color 0.22s ease;
+}
+
+@media (min-width: 768px) {
+  .kot-routine-face {
+    max-height: 188px;
+  }
+}
+
+.kot-routine-link:hover .kot-routine-face,
+.kot-routine-link:focus-visible .kot-routine-face {
+  border-color: rgba(253, 182, 196, 0.55);
+  box-shadow:
+    0 18px 40px rgba(61, 49, 64, 0.09),
+    0 6px 16px rgba(160, 33, 63, 0.07);
+  transform: translateY(-3px);
+}
+
+.kot-routine-graphic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Por si en WP quedÃ³ HTML antiguo con pasos âœ“ 1, âœ“ 2â€¦ */
+.kot-routine-section .kot-routine-step,
+.kot-routine-section .kot-routine-check {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-routine-link,
+  .kot-routine-face {
+    transition: none;
+  }
+
+  .kot-routine-link:hover .kot-routine-face,
+  .kot-routine-link:focus-visible .kot-routine-face {
+    transform: none;
+  }
+}
+
+.wp-block-html:has(.kot-routine-section),
+.wp-block-group:has(.kot-routine-section) {
+  margin-block-start: 0 !important;
+  margin-block-end: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   FIN CSS WORDPRESS â€” KOT RUTINA COREANA
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+
+/* ========== WHATSAPP CTA ========== */
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   KOT â€” CTA WhatsApp / AsesorÃ­a (.kot-cta-*)
+   Pegar en WPCode â†’ Fragmento CSS
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-cta-section {
+  --kot-cta-vino: #7a1230;
+  --kot-cta-vino-mid: #8b1538;
+  --kot-cta-vino-deep: #5c0e22;
+  --kot-cta-mint: #76bdc3;
+  --kot-cta-wa: #25d366;
+  --kot-cta-max: 760px;
+  --kot-cta-bg-img: url("https://kotcosmetics.com/wp-content/uploads/2026/05/ChatGPT-Image-May-18-2026-11_49_44-PM.png");
+  --kot-community-bg-img: url("https://kotcosmetics.com/wp-content/uploads/2026/05/ChatGPT-Image-May-19-2026-01_49_09-AM.png");
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(2.5rem, 6vw, 4.25rem) clamp(1.25rem, 4vw, 2rem);
+  font-family: var(--kot-font-body);
+  background-color: #fce8ec;
+  background-image:
+    linear-gradient(165deg, rgba(255, 250, 251, 0.35) 0%, rgba(122, 18, 48, 0.12) 55%, rgba(92, 14, 34, 0.18) 100%),
+    var(--kot-cta-bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.kot-cta-section *,
+.kot-cta-section *::before,
+.kot-cta-section *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+.kot-cta-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--kot-cta-max);
+  margin: 0 auto;
+}
+
+.kot-cta-card {
+  padding: clamp(1.75rem, 4.5vw, 2.6rem) clamp(1.25rem, 4vw, 2.35rem);
+  border-radius: clamp(1.25rem, 3vw, 1.85rem);
+  background: linear-gradient(
+    152deg,
+    rgba(92, 14, 34, 0.78) 0%,
+    rgba(122, 18, 48, 0.72) 42%,
+    rgba(74, 12, 28, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 28px 56px rgba(61, 49, 64, 0.18),
+    0 12px 28px rgba(92, 14, 34, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #fdfcfd;
+  text-align: center;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.kot-cta-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  font-size: var(--kot-text-badge, clamp(0.75rem, 0.22vw + 0.68rem, 0.875rem));
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 252, 253, 0.95);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.kot-cta-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.kot-cta-lead {
+  margin: 0 auto 1.1rem;
+  max-width: 28rem;
+  font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: rgba(255, 252, 253, 0.9);
+}
+
+.kot-cta-micro {
+  margin: 0 0 1.45rem;
+  font-size: var(--kot-text-xs, clamp(0.8125rem, 0.28vw + 0.76rem, 0.9375rem));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 252, 253, 0.55);
+}
+
+.kot-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin-bottom: clamp(1.5rem, 3vw, 1.85rem);
+}
+
+@media (min-width: 540px) {
+  .kot-cta-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.kot-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  font-size: var(--kot-text-btn, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.kot-cta-btn--wa {
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(165deg, #fefdfb 0%, #f4faf8 55%, #eef6f4 100%);
+  color: var(--kot-cta-vino-deep) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.kot-cta-btn--wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+}
+
+.kot-cta-btn--wa .kot-cta-btn__ico {
+  display: flex;
+  color: var(--kot-cta-wa);
+}
+
+.kot-cta-btn--ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  color: #ffffff !important;
+}
+
+.kot-cta-btn--ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.kot-cta-btn:focus-visible {
+  outline: 3px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+}
+
+@media (min-width: 540px) {
+  .kot-cta-btn {
+    min-width: min(100%, 220px);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .kot-cta-btn--wa {
+    min-width: min(100%, 290px);
+  }
+}
+
+.kot-cta-benefits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem 1rem;
+  margin: 0;
+  padding: 1.15rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 520px) {
+  .kot-cta-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
+
+.kot-cta-benefits__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 252, 253, 0.82);
+}
+
+@media (max-width: 519px) {
+  .kot-cta-benefits__item {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+.kot-cta-benefits__dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(118, 189, 195, 0.95) 0%, rgba(255, 252, 253, 0.85) 100%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-cta-btn {
+    transition: none;
+  }
+
+  .kot-cta-btn:hover {
+    transform: none;
+  }
+}
+
+.wp-block-html:has(.kot-cta-section),
+.wp-block-group:has(.kot-cta-section) {
+  margin-block-start: 0 !important;
+  margin-block-end: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   FIN CSS â€” KOT CTA WHATSAPP
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+
+/* ========== FOOTER ========== */
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   KOT â€” Footer moderno Â· rejilla 5 col Â· sin <ul> (Gutenberg / Blocksy)
+   Acento mint #76bdc3 alineado al hero Â· tipografÃ­a inherit
+   Pegar en WPCode â†’ Fragmento de cÃ³digo CSS
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-footer {
+  --kot-ft-vino: #7a1230;
+  --kot-ft-vino-soft: #631027;
+  --kot-ft-mint: #76bdc3;
+  --kot-ft-paper: #ffffff;
+  --kot-ft-subtle: #faf9fa;
+  --kot-ft-heading: #2e2629;
+  --kot-ft-text: #5a5356;
+  --kot-ft-muted: #8a8286;
+  --kot-ft-line: rgba(46, 38, 41, 0.08);
+  --kot-ft-ring: rgba(46, 38, 41, 0.14);
+  --kot-ft-pad-x: clamp(1.15rem, 4vw, 2.75rem);
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: var(--kot-font-body);
+  color: var(--kot-ft-text);
+  background: var(--kot-ft-paper);
+  border-top: 1px solid var(--kot-ft-line);
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+.wp-block-html .kot-footer,
+.entry-content .kot-footer {
+  display: block !important;
+}
+
+.kot-footer *,
+.kot-footer *::before,
+.kot-footer *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+.kot-footer__inner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(2.5rem, 5vw, 3.75rem) var(--kot-ft-pad-x) clamp(2rem, 4vw, 2.75rem);
+}
+
+/* â€”â€” Rejilla tipo referencia: marca ancha + 4 columnas â€”â€” */
+.kot-footer__grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: clamp(2rem, 4vw, 2.75rem) !important;
+  width: 100% !important;
+  align-items: start !important;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .kot-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: clamp(1.25rem, 3vw, 2rem) !important;
+    row-gap: clamp(1.75rem, 3vw, 2.25rem) !important;
+  }
+
+  .kot-footer__brand {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kot-footer__grid {
+    grid-template-columns: minmax(220px, 1.15fr) repeat(4, minmax(0, 1fr)) !important;
+    column-gap: clamp(1.5rem, 3.2vw, 2.85rem) !important;
+    row-gap: 1.5rem !important;
+  }
+}
+
+.kot-footer__brand {
+  width: 100% !important;
+  max-width: 42rem;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.kot-footer__logo-link {
+  display: inline-block;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.kot-footer__logo-link:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.kot-footer__logo-img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(280px, 92vw) !important;
+  max-height: clamp(52px, 12vw, 80px) !important;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.kot-footer__tagline {
+  margin: 1rem 0 0 !important;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem)) !important;
+  line-height: 1.65 !important;
+  color: var(--kot-ft-muted) !important;
+  max-width: 38ch;
+}
+
+.kot-footer__wa {
+  margin: 0.85rem 0 0 !important;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem)) !important;
+}
+
+.kot-footer__wa-link {
+  color: var(--kot-ft-heading) !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.kot-footer__wa-link:hover {
+  color: var(--kot-ft-vino) !important;
+  border-bottom-color: rgba(122, 18, 48, 0.22);
+}
+
+.kot-footer__wa-link:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.kot-footer__socials {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.55rem !important;
+  margin-top: 1.15rem !important;
+}
+
+.kot-footer__soc {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--kot-ft-ring) !important;
+  color: var(--kot-ft-heading) !important;
+  background: var(--kot-ft-paper) !important;
+  text-decoration: none !important;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease !important;
+}
+
+.kot-footer__soc:hover {
+  border-color: rgba(122, 18, 48, 0.35) !important;
+  color: var(--kot-ft-vino) !important;
+  box-shadow: 0 8px 22px rgba(46, 38, 41, 0.06);
+  transform: translateY(-1px);
+}
+
+.kot-footer__soc:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.75);
+  outline-offset: 3px;
+}
+
+.kot-footer__soc-icon {
+  width: 1.05rem !important;
+  height: 1.05rem !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+.kot-footer__soc-icon--stroke {
+  overflow: visible !important;
+}
+
+.kot-footer .kot-footer__col,
+.wp-block-html .kot-footer .kot-footer__col,
+.entry-content .kot-footer .kot-footer__col {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* TÃ­tulo + acento (mint como el hero) */
+.kot-footer__title {
+  margin: 0 0 1rem !important;
+  padding: 0 !important;
+  font-family: var(--kot-font-display) !important;
+  font-size: clamp(1rem, 1.5vw, 1.125rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: var(--kot-ft-heading) !important;
+}
+
+.kot-footer__title::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-top: 0.55rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--kot-ft-mint), rgba(118, 189, 195, 0.35));
+}
+
+.kot-footer__stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.62rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.kot-footer__link {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem)) !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+  color: var(--kot-ft-text) !important;
+  text-decoration: none !important;
+  transition: color 0.18s ease, transform 0.18s ease !important;
+}
+
+.kot-footer__link:hover {
+  color: var(--kot-ft-vino-soft) !important;
+  transform: translateX(2px);
+}
+
+.kot-footer__link:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Franja legal minimal */
+.kot-footer__legal {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.95rem var(--kot-ft-pad-x);
+  background: var(--kot-ft-subtle);
+  color: var(--kot-ft-muted);
+  text-align: center;
+  border-top: 1px solid var(--kot-ft-line);
+}
+
+.kot-footer__copy {
+  margin: 0;
+  font-size: var(--kot-text-xs, clamp(0.8125rem, 0.28vw + 0.76rem, 0.9375rem));
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  color: var(--kot-ft-muted);
+}
+
+
+/* ========== FLOATING WA ========== */
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   KOT â€” BotÃ³n flotante WhatsApp (.kot-wa-float*)
+   Pegar en WPCode â†’ Fragmento CSS (sitio completo)
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+.kot-wa-float-anchor {
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  position: fixed !important;
+  top: auto !important;
+  left: auto !important;
+  right: clamp(14px, 3.5vw, 22px) !important;
+  bottom: clamp(14px, 3.5vw, 22px) !important;
+  z-index: 99990 !important;
+  pointer-events: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  transform: none !important;
+}
+
+.kot-wa-float-anchor .kot-wa-float {
+  pointer-events: auto;
+}
+
+.kot-wa-float {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(52px, 14vw, 60px);
+  height: clamp(52px, 14vw, 60px);
+  border-radius: 50%;
+  text-decoration: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, transparent 42%),
+    linear-gradient(155deg, #2bd673 0%, #25d366 45%, #1da851 100%);
+  box-shadow:
+    0 10px 28px rgba(18, 140, 82, 0.38),
+    0 4px 14px rgba(37, 211, 102, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff !important;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    filter 0.35s ease,
+    border-color 0.35s ease;
+  animation: kot-wa-float-y 4.5s ease-in-out infinite;
+}
+
+.kot-wa-float:hover,
+.kot-wa-float:focus-visible {
+  transform: translateY(-5px) scale(1.03);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 18px 42px rgba(18, 140, 82, 0.45),
+    0 8px 26px rgba(37, 211, 102, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  filter: brightness(1.05);
+  animation: none;
+}
+
+.kot-wa-float:focus-visible {
+  outline: 3px solid rgba(37, 211, 102, 0.65);
+  outline-offset: 4px;
+}
+
+.kot-wa-float__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  opacity: 0.85;
+  animation: kot-wa-float-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.kot-wa-float__btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kot-wa-float__ico {
+  width: clamp(24px, 6.2vw, 28px);
+  height: clamp(24px, 6.2vw, 28px);
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(61, 49, 64, 0.2));
+}
+
+/* Tooltip */
+.kot-wa-float__tip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translate(8px, -50%);
+  padding: 0.55rem 0.75rem;
+  max-width: min(220px, 70vw);
+  border-radius: 0.65rem;
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-xs, clamp(0.8125rem, 0.28vw + 0.76rem, 0.9375rem));
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--kot-wa-tip-text, #3d3140);
+  background: rgba(255, 252, 253, 0.94);
+  border: 1px solid rgba(160, 33, 63, 0.12);
+  box-shadow: 0 10px 28px rgba(61, 49, 64, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s ease;
+  pointer-events: none;
+  white-space: normal;
+  text-align: right;
+}
+
+.kot-wa-float__tip::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 7px solid transparent;
+  border-left-color: rgba(255, 252, 253, 0.94);
+  filter: drop-shadow(2px 0 1px rgba(160, 33, 63, 0.06));
+}
+
+.kot-wa-float:hover .kot-wa-float__tip,
+.kot-wa-float:focus-visible .kot-wa-float__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+/* Mobile: tooltip debajo para no salirse por la izquierda */
+@media (max-width: 520px) {
+  .kot-wa-float {
+    width: 50px;
+    height: 50px;
+    animation-duration: 5s;
+  }
+
+  .kot-wa-float__ico {
+    width: 24px;
+    height: 24px;
+  }
+
+  .kot-wa-float__tip {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: calc(100% + 12px);
+    transform: translate(-50%, 8px);
+    text-align: center;
+    max-width: min(260px, 88vw);
+  }
+
+  .kot-wa-float__tip::after {
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, 0);
+    border: 7px solid transparent;
+    border-top-color: rgba(255, 252, 253, 0.94);
+    border-left-color: transparent;
+    filter: drop-shadow(0 2px 1px rgba(160, 33, 63, 0.06));
+  }
+
+  .kot-wa-float:hover .kot-wa-float__tip,
+  .kot-wa-float:focus-visible .kot-wa-float__tip {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes kot-wa-float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes kot-wa-float-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-wa-float {
+    animation: none;
+  }
+
+  .kot-wa-float__ring {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .kot-wa-float:hover,
+  .kot-wa-float:focus-visible {
+    transform: translateY(-2px);
+  }
+}
+
+/* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+   FIN CSS â€” KOT BOTÃ“N FLOTANTE WHATSAPP
+   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+
+/* ========== FAQ ========== */
+/* KOT â€” FAQ (.kot-faq*) | WPCode â†’ CSS solo en pÃ¡ginas que usen el bloque, o global */
+
+.kot-faq {
+  --kot-faq-vino: #7a1230;
+  --kot-faq-text: #3d3438;
+    --kot-faq-muted: var(--kot-muted, rgba(61, 49, 64, 0.78));
+  --kot-faq-line: rgba(122, 18, 48, 0.12);
+  --kot-faq-mint: #76bdc3;
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(0.5rem, 2vw, 1rem) 0 clamp(2rem, 4vw, 3rem);
+  font-family: var(--kot-font-body);
+  color: var(--kot-faq-text);
+}
+
+.kot-faq *,
+.kot-faq *::before,
+.kot-faq *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+.kot-faq__intro {
+  margin: 0 0 1.75rem;
+  font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: var(--kot-faq-muted);
+}
+
+.kot-faq__item {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--kot-faq-line);
+}
+
+.kot-faq__item:first-of-type {
+  border-top: 1px solid var(--kot-faq-line);
+}
+
+.kot-faq__q {
+  margin: 0 0 0.5rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--kot-faq-vino);
+}
+
+.kot-faq__a {
+  margin: 0;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: var(--kot-faq-text);
+}
+
+.kot-faq__foot {
+  margin: 1.75rem 0 0;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: 1.58;
+  color: var(--kot-faq-muted);
+}
+
+.kot-faq__inline {
+  color: var(--kot-faq-vino);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.kot-faq__inline:hover {
+  color: #631027;
+}
+
+.kot-faq__inline:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* ========== METODOS DE PAGO ========== */
+/* KOT â€” MÃ©todos de pago (.kot-pay*) | WPCode â†’ fragmento CSS */
+
+.kot-pay {
+  --kot-pay-vino: #7a1230;
+  --kot-pay-text: #3d3438;
+    --kot-pay-muted: var(--kot-muted, rgba(61, 49, 64, 0.78));
+  --kot-pay-line: rgba(122, 18, 48, 0.1);
+  --kot-pay-paper: #fffafb;
+  --kot-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kot-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(0.5rem, 2vw, 1rem) 0 clamp(2rem, 4vw, 3rem);
+  font-family: var(--kot-font-body);
+  color: var(--kot-pay-text);
+}
+
+.kot-pay *,
+.kot-pay *::before,
+.kot-pay *::after {
+  box-sizing: border-box;
+  font-family: var(--kot-font-body);
+}
+
+.kot-pay__intro {
+  margin: 0 0 1.75rem;
+  max-width: 52ch;
+  font-size: var(--kot-text-base, clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: var(--kot-pay-muted);
+}
+
+.kot-pay__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 680px) {
+  .kot-pay__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}
+
+.kot-pay__card {
+  padding: 1.25rem 1.15rem;
+  border-radius: 1rem;
+  background: var(--kot-pay-paper);
+  border: 1px solid var(--kot-pay-line);
+  box-shadow: 0 14px 36px rgba(61, 49, 64, 0.06);
+}
+
+.kot-pay__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.0625rem, 0.45vw + 0.95rem, 1.1875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--kot-pay-vino);
+}
+
+.kot-pay__title::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-top: 0.45rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #76bdc3, rgba(118, 189, 195, 0.35));
+}
+
+.kot-pay__text {
+  margin: 0;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: var(--kot-leading-body, 1.65);
+  color: var(--kot-pay-text);
+}
+
+.kot-pay__note {
+  margin: 1.75rem 0 0;
+  font-size: var(--kot-text-sm, clamp(0.9375rem, 0.35vw + 0.88rem, 1.0625rem));
+  line-height: 1.55;
+  color: var(--kot-pay-muted);
+}
+
+.kot-pay__link {
+  color: var(--kot-pay-vino);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.kot-pay__link:hover {
+  color: #631027;
+}
+
+.kot-pay__link:focus-visible {
+  outline: 2px solid rgba(118, 189, 195, 0.65);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* =============================================================================
+   KOT PREMIUM — Comunidad + tipografía editorial (Lora + Manrope)
+   ============================================================================= */
+
+/* Fondo foto: ver KOT IMAGES v8 al final del archivo */
+
+.kot-community-section {
+  padding: clamp(3.75rem, 8vw, 6.25rem) clamp(1.25rem, 4vw, 2rem);
+  background-color: var(--kot-surface-cream);
+  background-image:
+  repeating-linear-gradient(
+    -14deg,
+    transparent,
+    transparent 56px,
+    rgba(122, 18, 48, 0.028) 56px,
+    rgba(122, 18, 48, 0.028) 57px
+  ),
+  radial-gradient(ellipse 50% 42% at 0% 100%, rgba(118, 189, 195, 0.09), transparent 62%),
+  radial-gradient(ellipse 45% 40% at 100% 0%, rgba(255, 225, 227, 0.35), transparent 58%);
+}
+
+.kot-community-pattern {
+  opacity: 0;
+  display: none;
+}
+
+.kot-community-noise {
+  display: none;
+}
+
+.kot-community-container {
+  max-width: var(--kot-max);
+}
+
+.kot-community-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: center;
+  padding: clamp(2.25rem, 5vw, 3.5rem);
+  border-radius: 4px;
+  border: 1px solid rgba(122, 18, 48, 0.08);
+  background: var(--kot-white);
+  box-shadow: var(--kot-shadow-elevated);
+}
+
+.kot-community-layout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(1.5rem, 4vw, 2.5rem);
+  right: clamp(1.5rem, 4vw, 2.5rem);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--kot-vino) 18%,
+    var(--kot-mint) 50%,
+    var(--kot-vino) 82%,
+    transparent 100%
+  );
+}
+
+.kot-community-layout {
+  position: relative;
+}
+
+@media (min-width: 960px) {
+  .kot-community-layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(2.5rem, 4.5vw, 3.75rem) clamp(2.5rem, 4vw, 3.5rem);
+  }
+}
+
+.kot-community-badge {
+  color: var(--kot-vino);
+  background: transparent;
+  border: 1px solid rgba(122, 18, 48, 0.2);
+  padding: 0.5rem 1rem;
+  letter-spacing: var(--kot-letter-label);
+}
+
+.kot-community-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+  font-weight: var(--kot-weight-display);
+  line-height: 1.12;
+  letter-spacing: var(--kot-letter-display);
+  color: var(--kot-text);
+}
+
+.kot-community-lead {
+  font-size: var(--kot-text-base);
+  line-height: 1.7;
+  color: var(--kot-muted);
+  max-width: 36ch;
+}
+
+.kot-community-btn {
+  font-family: var(--kot-font-body);
+  font-weight: 600;
+  font-size: var(--kot-text-btn);
+  letter-spacing: 0.04em;
+  padding: 1rem 2rem;
+  border-radius: 2px;
+  background: var(--kot-vino);
+  box-shadow: 0 12px 28px rgba(122, 18, 48, 0.18);
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.kot-community-btn:hover {
+  background: var(--kot-burgundy);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(122, 18, 48, 0.22);
+}
+
+.kot-community-highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .kot-community-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+.kot-community-highlight {
+  position: relative;
+  margin: 0;
+  padding: 1.35rem 1.25rem;
+  border-radius: 2px;
+  border: 1px solid rgba(122, 18, 48, 0.08);
+  background: var(--kot-white);
+  overflow: hidden;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.kot-community-highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--kot-mint);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.kot-community-highlight--tips::after {
+  background: var(--kot-mint);
+}
+
+.kot-community-highlight--news::after {
+  background: var(--kot-coral);
+}
+
+.kot-community-highlight--deals::after {
+  background: var(--kot-vino-mid);
+}
+
+.kot-community-highlight--real {
+  background: var(--kot-vino);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--kot-white);
+}
+
+.kot-community-highlight--real::after {
+  display: none;
+}
+
+.kot-community-highlight--real .kot-community-highlight__text {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.kot-community-highlight:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--kot-shadow-card);
+  border-color: rgba(122, 18, 48, 0.14);
+}
+
+.kot-community-highlight:hover::after {
+  opacity: 1;
+}
+
+.kot-community-highlight--real:hover {
+  background: var(--kot-burgundy);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.kot-community-highlight__icon {
+  display: none;
+}
+
+.kot-community-highlight__mark {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-badge);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  color: rgba(122, 18, 48, 0.38);
+}
+
+.kot-community-highlight--real .kot-community-highlight__mark {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.kot-community-highlight__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: var(--kot-weight-display);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--kot-vino);
+}
+
+.kot-community-highlight--real .kot-community-highlight__title {
+  color: var(--kot-white);
+}
+
+.kot-community-highlight__text {
+  margin: 0;
+  font-size: var(--kot-text-sm);
+  line-height: 1.6;
+  color: var(--kot-muted);
+}
+
+.kot-community-note {
+  font-family: var(--kot-font-body);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgba(61, 49, 64, 0.45);
+}
+
+.kot-community-shell,
+.kot-community-panels {
+  display: none !important;
+}
+
+/* —— Envíos: estilo cosmética KOT (colores de marca puros) —— */
+.kot-shipping-section {
+  --kot-sh-glow-vino: rgba(122, 18, 48, 0.12);
+  --kot-sh-glow-mint: rgba(118, 189, 195, 0.2);
+  padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 2rem);
+  background-color: var(--kot-paper-blush);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 12%, var(--kot-sh-glow-mint), transparent 58%),
+    radial-gradient(ellipse 65% 50% at 94% 88%, rgba(255, 225, 227, 0.55), transparent 55%),
+    linear-gradient(180deg, var(--kot-white) 0%, var(--kot-paper-blush) 100%);
+}
+
+.kot-shipping-backdrop {
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(160, 33, 63, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.kot-shipping-eyebrow {
+  color: var(--kot-vino-mid);
+}
+
+.kot-shipping-intro {
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.kot-shipping-heading {
+  font-size: clamp(2.25rem, 4.8vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--kot-text);
+}
+
+.kot-shipping-lead {
+  color: var(--kot-muted);
+}
+
+.kot-shipping-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  border-top: none;
+}
+
+@media (min-width: 720px) {
+  .kot-shipping-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .kot-shipping-item--free {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1080px) {
+  .kot-shipping-board {
+    grid-template-columns: 1.12fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.25rem;
+  }
+
+  .kot-shipping-item--free {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .kot-shipping-item--delivery {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .kot-shipping-item--zone {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .kot-shipping-item--ferguson {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .kot-shipping-item--pay {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+.kot-shipping-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
+  padding: clamp(1.55rem, 3.2vw, 2.1rem);
+  border-radius: var(--kot-radius-lg);
+  min-height: 11rem;
+  box-shadow:
+    0 4px 24px var(--kot-sh-glow-vino),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.kot-shipping-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-size: 20px 20px, 100% 100%;
+}
+
+.kot-shipping-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  filter: blur(18px);
+}
+
+.kot-shipping-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.kot-shipping-item__rail {
+  display: none !important;
+}
+
+/* Destacado — vino de marca */
+.kot-shipping-item--free {
+  color: var(--kot-white);
+  background: linear-gradient(
+    168deg,
+    var(--kot-vino) 0%,
+    var(--kot-burgundy) 52%,
+    var(--kot-burgundy-soft) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.kot-shipping-item--free::before {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.12) 1px, transparent 0);
+}
+
+.kot-shipping-item--free::after {
+  background: var(--kot-mint);
+}
+
+.kot-shipping-item--free .kot-shipping-item__title,
+.kot-shipping-item--free .kot-shipping-item__text {
+  color: var(--kot-white);
+}
+
+.kot-shipping-item--free .kot-shipping-item__tag {
+  color: var(--kot-vino);
+  background: var(--kot-white);
+}
+
+/* Tarjetas claras — vitrina skincare */
+.kot-shipping-item--delivery,
+.kot-shipping-item--zone,
+.kot-shipping-item--ferguson,
+.kot-shipping-item--pay {
+  background: var(--kot-white);
+  border: 1px solid var(--kot-border);
+}
+
+.kot-shipping-item--delivery {
+  border-color: rgba(202, 225, 231, 0.95);
+}
+
+.kot-shipping-item--delivery::before {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(118, 189, 195, 0.14) 1px, transparent 0);
+}
+
+.kot-shipping-item--delivery::after {
+  background: var(--kot-blue-soft);
+}
+
+.kot-shipping-item--zone {
+  background: linear-gradient(165deg, var(--kot-white) 0%, var(--kot-paper-blush) 100%);
+  border-color: rgba(255, 225, 227, 0.95);
+}
+
+.kot-shipping-item--zone::before {
+  background-image:
+    radial-gradient(ellipse 90% 70% at 100% 0%, var(--kot-pink-soft), transparent 62%);
+}
+
+.kot-shipping-item--zone::after {
+  background: var(--kot-coral);
+  opacity: 0.28;
+}
+
+.kot-shipping-item--ferguson {
+  background: linear-gradient(165deg, var(--kot-cream) 0%, var(--kot-white) 72%);
+  border-color: rgba(246, 239, 224, 0.95);
+}
+
+.kot-shipping-item--ferguson::before {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(160, 33, 63, 0.06) 1px, transparent 0);
+}
+
+.kot-shipping-item--ferguson::after {
+  background: var(--kot-cream);
+}
+
+/* Pagos — blush + acento mint (no verde apagado) */
+.kot-shipping-item--pay {
+  background: linear-gradient(152deg, var(--kot-white) 0%, var(--kot-paper-blush) 100%);
+  border: 1px solid rgba(118, 189, 195, 0.45);
+  box-shadow:
+    0 4px 24px var(--kot-sh-glow-mint),
+    inset 4px 0 0 var(--kot-mint);
+}
+
+.kot-shipping-item--pay::before {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(118, 189, 195, 0.12) 1px, transparent 0);
+}
+
+.kot-shipping-item--pay::after {
+  background: var(--kot-mint);
+  opacity: 0.45;
+}
+
+.kot-shipping-item--pay .kot-shipping-item__title {
+  color: var(--kot-vino);
+}
+
+.kot-shipping-item--pay .kot-shipping-item__text {
+  color: var(--kot-muted);
+}
+
+.kot-shipping-item--pay .kot-shipping-item__tag {
+  color: var(--kot-vino);
+  background: var(--kot-pink-soft);
+}
+
+.kot-shipping-item__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.kot-shipping-item--free .kot-shipping-item__glyph {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--kot-white);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.kot-shipping-item--delivery .kot-shipping-item__glyph {
+  background: rgba(202, 225, 231, 0.55);
+  border: 1px solid rgba(118, 189, 195, 0.35);
+  color: var(--kot-burgundy-deep);
+}
+
+.kot-shipping-item--zone .kot-shipping-item__glyph {
+  background: var(--kot-pink-soft);
+  border: 1px solid rgba(160, 33, 63, 0.12);
+  color: var(--kot-magenta);
+}
+
+.kot-shipping-item--ferguson .kot-shipping-item__glyph {
+  background: var(--kot-cream);
+  border: 1px solid rgba(160, 33, 63, 0.1);
+  color: var(--kot-vino);
+}
+
+.kot-shipping-item--pay .kot-shipping-item__glyph {
+  background: rgba(118, 189, 195, 0.2);
+  border: 1px solid rgba(118, 189, 195, 0.4);
+  color: var(--kot-vino);
+}
+
+.kot-shipping-item__ico {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.kot-shipping-item__body {
+  padding-top: 0;
+}
+
+.kot-shipping-item__title {
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.45rem;
+  color: var(--kot-text);
+}
+
+.kot-shipping-item--delivery .kot-shipping-item__title,
+.kot-shipping-item--zone .kot-shipping-item__title,
+.kot-shipping-item--ferguson .kot-shipping-item__title {
+  color: var(--kot-vino);
+}
+
+.kot-shipping-item__text {
+  margin: 0 0 0.5rem;
+  font-size: var(--kot-text-sm);
+  line-height: 1.6;
+  color: var(--kot-muted);
+}
+
+.kot-shipping-item__tag {
+  margin-bottom: 0.6rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--kot-radius-pill);
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-badge);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.kot-shipping-item--delivery .kot-shipping-item__tag {
+  color: var(--kot-burgundy-deep);
+  background: rgba(202, 225, 231, 0.65);
+}
+
+.kot-shipping-item--zone .kot-shipping-item__tag {
+  color: var(--kot-magenta);
+  background: var(--kot-pink-soft);
+}
+
+.kot-shipping-item--ferguson .kot-shipping-item__tag {
+  color: var(--kot-vino);
+  background: var(--kot-cream);
+}
+
+.kot-shipping-item__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kot-shipping-item__chips li {
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--kot-radius-pill);
+  font-size: var(--kot-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--kot-vino);
+  background: var(--kot-pink-soft);
+  border: 1px solid rgba(255, 225, 227, 0.95);
+}
+
+.kot-shipping-note {
+  color: var(--kot-muted);
+  border-top-color: var(--kot-border);
+}
+
+/* Hover cosmético — sin blanco plano */
+.kot-shipping-item:hover {
+  transform: translateY(-5px);
+}
+
+.kot-shipping-item--free:hover {
+  background: linear-gradient(
+    168deg,
+    var(--kot-burgundy-deep) 0%,
+    var(--kot-vino) 45%,
+    var(--kot-magenta) 100%
+  );
+  box-shadow:
+    0 20px 48px rgba(122, 18, 48, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.kot-shipping-item--delivery:hover {
+  background: linear-gradient(165deg, rgba(202, 225, 231, 0.35) 0%, var(--kot-white) 70%);
+  border-color: var(--kot-mint);
+  box-shadow: 0 18px 44px var(--kot-sh-glow-mint);
+}
+
+.kot-shipping-item--zone:hover {
+  background: linear-gradient(165deg, var(--kot-pink-soft) 0%, var(--kot-white) 65%);
+  border-color: rgba(160, 33, 63, 0.22);
+  box-shadow: 0 18px 44px rgba(255, 225, 227, 0.55);
+}
+
+.kot-shipping-item--ferguson:hover {
+  background: linear-gradient(165deg, var(--kot-cream) 0%, var(--kot-white) 70%);
+  border-color: rgba(160, 33, 63, 0.18);
+  box-shadow: 0 18px 44px rgba(246, 239, 224, 0.85);
+}
+
+.kot-shipping-item--pay:hover {
+  background: linear-gradient(152deg, var(--kot-paper-blush) 0%, var(--kot-white) 100%);
+  border-color: var(--kot-mint);
+  box-shadow:
+    0 18px 44px var(--kot-sh-glow-mint),
+    inset 4px 0 0 var(--kot-turquoise);
+}
+
+.kot-shipping-item:hover .kot-shipping-item__glyph {
+  transform: scale(1.08);
+}
+
+.kot-shipping-item--free:hover .kot-shipping-item__glyph {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--kot-white);
+}
+
+.kot-shipping-item--pay:hover .kot-shipping-item__glyph {
+  background: rgba(118, 189, 195, 0.32);
+  color: var(--kot-burgundy);
+}
+
+/* —— CTA / newsletter: más grande + imagen cover HD —— */
+.kot-cta-section {
+  --kot-cta-max: min(1080px, 94vw);
+  position: relative;
+  min-height: clamp(26rem, 62vh, 40rem);
+  padding: clamp(3.5rem, 9vw, 6.5rem) clamp(1.25rem, 4vw, 2rem);
+  background-color: #fce8ec;
+  background-image: none;
+}
+
+.kot-cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kot-cta-bg__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.kot-cta-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 250, 251, 0.25) 0%,
+    rgba(122, 18, 48, 0.35) 45%,
+    rgba(74, 12, 28, 0.55) 100%
+  );
+}
+
+.kot-cta-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--kot-cta-max);
+  margin: 0 auto;
+}
+
+.kot-cta-card {
+  width: 100%;
+  max-width: none;
+  padding: clamp(2.25rem, 6vw, 3.75rem) clamp(1.5rem, 5vw, 3.25rem);
+  border-radius: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.kot-cta-title {
+  font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  max-width: 18ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kot-cta-lead {
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+.kot-cta-actions {
+  gap: 0.85rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.kot-cta-btn {
+  min-height: 3.35rem;
+  padding: 0.9rem 1.65rem;
+  font-size: var(--kot-text-btn);
+}
+
+@media (min-width: 640px) {
+  .kot-cta-btn--wa {
+    min-width: min(100%, 320px);
+  }
+}
+
+.kot-cta-benefits {
+  padding-top: 1.35rem;
+  gap: 0.75rem 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-community-highlight:hover,
+  .kot-shipping-item:hover {
+    transform: none;
+  }
+}
+
+/* =============================================================================
+   KOT PREMIUM — Ajustes globales de tipografía y elegancia
+   ============================================================================= */
+
+.kot-hero h1.kot-hero__title,
+.kot-hero__title-line--accent {
+  font-weight: var(--kot-weight-display);
+  letter-spacing: var(--kot-letter-display);
+}
+
+.kot-hero__title-line--accent {
+  font-style: italic;
+  font-weight: var(--kot-weight-display);
+}
+
+.kot-reasons-title,
+.kot-products-title,
+.kot-shipping-heading,
+.kot-routine-heading,
+.kot-cta-title {
+  font-weight: var(--kot-weight-display);
+  letter-spacing: var(--kot-letter-display);
+  line-height: 1.15;
+}
+
+.kot-shipping-item__title,
+.kot-community-highlight__title,
+.kot-reasons-tile__title {
+  font-weight: var(--kot-weight-display);
+}
+
+.kot-shipping-heading {
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+}
+
+.kot-products-title {
+  font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+}
+
+.kot-hero__button,
+.kot-reasons-tile__link,
+.kot-products-all,
+.kot-community-btn,
+.kot-cta-btn {
+  font-family: var(--kot-font-body);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.kot-hero__subtitle,
+.kot-reasons-lead,
+.kot-products-subtitle,
+.kot-shipping-lead,
+.kot-routine-note,
+.kot-cta-lead {
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.kot-shipping-item__tag,
+.kot-shipping-item__chips li {
+  font-family: var(--kot-font-body);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Tarjetas envío: peso display refinado (no 800) */
+.kot-shipping-item__title {
+  font-weight: var(--kot-weight-display);
+  font-size: clamp(1.28rem, 2.2vw, 1.55rem);
+}
+
+/* Productos Woo: títulos de tarjeta más editoriales */
+.kot-products-section .woocommerce-loop-product__title,
+.kot-products-section .product_title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* CTA título más editorial */
+.kot-cta-title {
+  font-size: clamp(1.75rem, 3.8vw, 2.65rem);
+  font-weight: var(--kot-weight-display);
+  max-width: none;
+}
+
+/* =============================================================================
+   KOT PREMIUM v4 — Sistema visual unificado (cosmética / marketplace)
+   ============================================================================= */
+
+/* —— Tipografía y tokens en cada bloque (gana sobre Inter/Cormorant locales) —— */
+.kot-hero,
+.kot-reasons-section,
+.kot-products-section,
+.kot-community-section,
+.kot-shipping-section,
+.kot-routine-section,
+.kot-cta-section,
+.kot-footer,
+.kot-faq,
+.kot-pay {
+  --kot-font-body: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  --kot-font-display: "Lora", Georgia, "Times New Roman", serif !important;
+  font-family: var(--kot-font-body) !important;
+}
+
+.kot-hero h1,
+.kot-hero h2,
+.kot-reasons-title,
+.kot-products-title,
+.kot-community-title,
+.kot-shipping-heading,
+.kot-routine-heading,
+.kot-cta-title,
+.kot-footer__title,
+.kot-faq__question,
+.kot-pay__title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  letter-spacing: var(--kot-letter-display) !important;
+}
+
+/* —— Hero —— */
+.kot-hero__badge {
+  border-radius: var(--kot-btn-radius) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  font-family: var(--kot-font-body) !important;
+  font-weight: var(--kot-weight-label) !important;
+  letter-spacing: var(--kot-letter-label) !important;
+  color: var(--kot-vino) !important;
+  box-shadow: var(--kot-shadow-card) !important;
+}
+
+.kot-hero h1.kot-hero__title {
+  font-weight: var(--kot-weight-display) !important;
+  letter-spacing: var(--kot-letter-display) !important;
+  line-height: 1.08 !important;
+}
+
+.kot-hero__title-line--accent {
+  background: linear-gradient(
+    118deg,
+    var(--kot-burgundy-deep) 0%,
+    var(--kot-vino) 35%,
+    var(--kot-mint) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+.kot-hero__subtitle {
+  border-left-color: var(--kot-mint) !important;
+  font-weight: 400 !important;
+}
+
+.kot-hero__button {
+  border-radius: var(--kot-btn-radius) !important;
+  min-height: 50px !important;
+  padding: 0.95rem 1.75rem !important;
+  font-family: var(--kot-font-body) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease !important;
+}
+
+.kot-hero__button--primary {
+  background: var(--kot-vino) !important;
+  border-color: var(--kot-vino) !important;
+  color: var(--kot-white) !important;
+  box-shadow: 0 14px 32px rgba(122, 18, 48, 0.2) !important;
+}
+
+.kot-hero__button--primary::after {
+  display: none !important;
+}
+
+.kot-hero__button--primary:hover,
+.kot-hero__button--primary:focus-visible {
+  background: var(--kot-burgundy) !important;
+  border-color: var(--kot-burgundy) !important;
+  transform: translateY(-2px) !important;
+}
+
+.kot-hero__button--secondary {
+  background: var(--kot-white) !important;
+  border: 1px solid var(--kot-border-accent) !important;
+  color: var(--kot-vino) !important;
+  box-shadow: none !important;
+}
+
+.kot-hero__button--secondary:hover,
+.kot-hero__button--secondary:focus-visible {
+  background: var(--kot-paper-blush) !important;
+  border-color: var(--kot-vino) !important;
+}
+
+.kot-hero__benefits-bar {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.kot-hero__benefit-label {
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+}
+
+/* —— Razones —— */
+.kot-reasons-section {
+  background: var(--kot-surface-pure) !important;
+  background-image:
+    radial-gradient(ellipse 55% 40% at 100% 0%, rgba(255, 225, 227, 0.35), transparent 60%),
+    radial-gradient(ellipse 50% 38% at 0% 100%, rgba(202, 225, 231, 0.25), transparent 58%) !important;
+}
+
+.kot-reasons-pattern {
+  opacity: 0.15 !important;
+}
+
+.kot-reasons-badge {
+  border-radius: var(--kot-btn-radius) !important;
+  background: transparent !important;
+  border: 1px solid var(--kot-border-accent) !important;
+  color: var(--kot-vino) !important;
+  font-weight: var(--kot-weight-label) !important;
+  letter-spacing: var(--kot-letter-label) !important;
+}
+
+.kot-reasons-title {
+  font-weight: var(--kot-weight-display) !important;
+  color: var(--kot-text) !important;
+}
+
+.kot-reasons-tile {
+  border-radius: var(--kot-card-radius) !important;
+  border: 1px solid var(--kot-border-subtle) !important;
+  background: var(--kot-white) !important;
+  box-shadow: var(--kot-shadow-card) !important;
+}
+
+.kot-reasons-tile--accent {
+  background: linear-gradient(
+    165deg,
+    var(--kot-vino) 0%,
+    var(--kot-burgundy-soft) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: var(--kot-white) !important;
+}
+
+.kot-reasons-tile--accent .kot-reasons-tile__title,
+.kot-reasons-tile--accent .kot-reasons-tile__text {
+  color: var(--kot-white) !important;
+}
+
+.kot-reasons-tile--mint {
+  background: linear-gradient(165deg, var(--kot-white) 0%, rgba(202, 225, 231, 0.45) 100%) !important;
+  border-color: rgba(118, 189, 195, 0.35) !important;
+}
+
+.kot-reasons-tile--rose {
+  background: linear-gradient(165deg, var(--kot-white) 0%, var(--kot-pink-soft) 100%) !important;
+}
+
+.kot-reasons-tile--sky {
+  background: linear-gradient(165deg, var(--kot-cream) 0%, var(--kot-white) 100%) !important;
+}
+
+.kot-reasons-tile:hover,
+.kot-reasons-tile:focus-visible {
+  border-color: var(--kot-border-accent) !important;
+  box-shadow: var(--kot-shadow-elevated) !important;
+  transform: translateY(-4px) !important;
+}
+
+.kot-reasons-tile__title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  color: var(--kot-vino) !important;
+  letter-spacing: 0.01em !important;
+}
+
+.kot-reasons-tile__text {
+  color: var(--kot-muted) !important;
+  line-height: 1.6 !important;
+}
+
+.kot-reasons-tile__num {
+  font-family: var(--kot-font-display) !important;
+  color: rgba(122, 18, 48, 0.12) !important;
+}
+
+/* —— Productos (vitrina) —— */
+.kot-products-section {
+  background: var(--kot-surface-blush) !important;
+  background-image:
+    linear-gradient(180deg, var(--kot-white) 0%, var(--kot-paper-blush) 100%) !important;
+}
+
+.kot-products-decor {
+  opacity: 0.2 !important;
+  filter: blur(80px) !important;
+}
+
+.kot-products-badge {
+  border-radius: var(--kot-btn-radius) !important;
+  background: transparent !important;
+  border: 1px solid var(--kot-border-accent) !important;
+  color: var(--kot-vino) !important;
+  font-weight: var(--kot-weight-label) !important;
+  letter-spacing: var(--kot-letter-label) !important;
+  backdrop-filter: none !important;
+}
+
+.kot-products-title {
+  font-weight: var(--kot-weight-display) !important;
+  letter-spacing: var(--kot-letter-display) !important;
+  color: var(--kot-text) !important;
+}
+
+.kot-products-subtitle {
+  color: var(--kot-muted) !important;
+  line-height: 1.7 !important;
+}
+
+.kot-products-section .kot-products-grid .product,
+.kot-products-section ul.products li.product {
+  border-radius: var(--kot-card-radius) !important;
+  border: 1px solid var(--kot-border-subtle) !important;
+  background: var(--kot-white) !important;
+  box-shadow: var(--kot-shadow-card) !important;
+  overflow: hidden !important;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease !important;
+}
+
+.kot-products-section .kot-products-grid .product:hover,
+.kot-products-section ul.products li.product:hover {
+  border-color: rgba(118, 189, 195, 0.45) !important;
+  box-shadow: var(--kot-shadow-elevated) !important;
+  transform: translateY(-4px) !important;
+}
+
+.kot-products-section .woocommerce-loop-product__title {
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem) !important;
+  color: var(--kot-vino) !important;
+  padding-inline: 0.35rem !important;
+}
+
+.kot-products-section .price {
+  font-family: var(--kot-font-body) !important;
+  font-weight: 600 !important;
+  color: var(--kot-text) !important;
+}
+
+.kot-products-section .button,
+.kot-products-section a.add_to_cart_button,
+.kot-products-section .kot-products-card-actions .button {
+  border-radius: var(--kot-btn-radius) !important;
+  font-family: var(--kot-font-body) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  background: var(--kot-vino) !important;
+  border: 1px solid var(--kot-vino) !important;
+  color: var(--kot-white) !important;
+  padding: 0.72rem 1.1rem !important;
+  min-height: auto !important;
+}
+
+.kot-products-section .button:hover,
+.kot-products-section a.add_to_cart_button:hover {
+  background: var(--kot-burgundy) !important;
+  border-color: var(--kot-burgundy) !important;
+}
+
+.kot-products-section .kot-products-card-actions .button.alt,
+.kot-products-section a.kot-product-details {
+  background: transparent !important;
+  color: var(--kot-vino) !important;
+  border: 1px solid var(--kot-border-accent) !important;
+}
+
+.kot-products-all {
+  border-radius: var(--kot-btn-radius) !important;
+  padding: 0.85rem 1.65rem !important;
+  border: 1px solid var(--kot-vino) !important;
+  background: transparent !important;
+  color: var(--kot-vino) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+.kot-products-all:hover {
+  background: var(--kot-vino) !important;
+  color: var(--kot-white) !important;
+}
+
+/* —— Rutina —— */
+.kot-routine-section {
+  background: var(--kot-surface-pure) !important;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(255, 225, 227, 0.3), transparent 55%) !important;
+}
+
+.kot-routine-heading {
+  font-weight: var(--kot-weight-display) !important;
+  color: var(--kot-text) !important;
+}
+
+.kot-routine-face {
+  border-radius: var(--kot-card-radius) !important;
+  border: 1px solid var(--kot-border-subtle) !important;
+  box-shadow: var(--kot-shadow-card) !important;
+}
+
+.kot-routine-face:hover {
+  border-color: var(--kot-mint) !important;
+  box-shadow: var(--kot-shadow-elevated) !important;
+}
+
+.kot-routine-face__label {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  color: var(--kot-vino) !important;
+}
+
+/* —— Comunidad —— */
+.kot-community-section {
+  background-color: var(--kot-surface-cream) !important;
+  background-image:
+    repeating-linear-gradient(
+      -14deg,
+      transparent,
+      transparent 56px,
+      rgba(122, 18, 48, 0.028) 56px,
+      rgba(122, 18, 48, 0.028) 57px
+    ),
+    radial-gradient(ellipse 50% 42% at 0% 100%, rgba(118, 189, 195, 0.09), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 100% 0%, rgba(255, 225, 227, 0.35), transparent 58%) !important;
+}
+
+.kot-community-layout {
+  border-radius: var(--kot-card-radius) !important;
+  border: 1px solid var(--kot-border-subtle) !important;
+  background: var(--kot-white) !important;
+  box-shadow: var(--kot-shadow-elevated) !important;
+}
+
+.kot-community-badge {
+  border-radius: var(--kot-btn-radius) !important;
+  background: transparent !important;
+  border: 1px solid var(--kot-border-accent) !important;
+  color: var(--kot-vino) !important;
+  font-weight: var(--kot-weight-label) !important;
+  letter-spacing: var(--kot-letter-label) !important;
+}
+
+.kot-community-title {
+  color: var(--kot-text) !important;
+  line-height: 1.12 !important;
+}
+
+.kot-community-btn {
+  border-radius: var(--kot-btn-radius) !important;
+  background: var(--kot-vino) !important;
+  box-shadow: 0 12px 28px rgba(122, 18, 48, 0.18) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.kot-community-btn:hover {
+  background: var(--kot-burgundy) !important;
+}
+
+.kot-community-highlight {
+  border-radius: var(--kot-card-radius) !important;
+}
+
+.kot-community-highlight__title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  color: var(--kot-vino) !important;
+}
+
+.kot-community-highlight--real {
+  background: linear-gradient(165deg, var(--kot-vino) 0%, var(--kot-burgundy-deep) 100%) !important;
+}
+
+.kot-community-highlight--real .kot-community-highlight__title {
+  color: var(--kot-white) !important;
+}
+
+.kot-community-note {
+  font-size: var(--kot-text-xs) !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+/* —— Envíos —— */
+.kot-shipping-section {
+  background-color: var(--kot-paper-blush) !important;
+}
+
+.kot-shipping-badge {
+  border-radius: var(--kot-btn-radius) !important;
+  background: transparent !important;
+  border: 1px solid var(--kot-border-accent) !important;
+  color: var(--kot-vino) !important;
+  font-weight: var(--kot-weight-label) !important;
+  letter-spacing: var(--kot-letter-label) !important;
+}
+
+.kot-shipping-heading {
+  font-weight: var(--kot-weight-display) !important;
+  color: var(--kot-text) !important;
+}
+
+.kot-shipping-item__title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* —— CTA —— */
+.kot-cta-card {
+  border-radius: var(--kot-radius-lg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  background: linear-gradient(
+    155deg,
+    rgba(122, 18, 48, 0.88) 0%,
+    rgba(139, 21, 56, 0.82) 50%,
+    rgba(109, 18, 40, 0.9) 100%
+  ) !important;
+  backdrop-filter: blur(16px) !important;
+  box-shadow: var(--kot-shadow-elevated) !important;
+}
+
+.kot-cta-badge {
+  border-radius: var(--kot-btn-radius) !important;
+  letter-spacing: var(--kot-letter-label) !important;
+}
+
+.kot-cta-btn {
+  border-radius: var(--kot-btn-radius) !important;
+}
+
+.kot-cta-btn--wa {
+  background: var(--kot-white) !important;
+  color: var(--kot-vino) !important;
+  border: 1px solid var(--kot-white) !important;
+}
+
+.kot-cta-btn--ghost {
+  border-radius: var(--kot-btn-radius) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+.kot-cta-title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  letter-spacing: var(--kot-letter-display) !important;
+  line-height: 1.12 !important;
+}
+
+.kot-cta-lead {
+  font-weight: 400 !important;
+  opacity: 0.92 !important;
+}
+
+/* —— Footer —— */
+.kot-footer__title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.04em !important;
+  color: var(--kot-ft-heading) !important;
+}
+
+.kot-footer__link:hover {
+  color: var(--kot-vino) !important;
+}
+
+/* —— FAQ / Pay —— */
+.kot-faq__question,
+.kot-pay__title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  color: var(--kot-vino) !important;
+}
+
+.kot-pay__card {
+  border-radius: var(--kot-card-radius) !important;
+  border: 1px solid var(--kot-border-subtle) !important;
+  box-shadow: var(--kot-shadow-card) !important;
+}
+
+/* —— Envíos: alinear radios al sistema —— */
+.kot-shipping-item {
+  border-radius: var(--kot-card-radius) !important;
+}
+
+.kot-shipping-item__tag,
+.kot-shipping-item__chips li {
+  border-radius: var(--kot-btn-radius) !important;
+}
+
+/* —— Botón flotante WA —— */
+.kot-wa-float__btn {
+  border-radius: 50% !important;
+  box-shadow: 0 12px 32px rgba(37, 211, 102, 0.35) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-hero__button:hover,
+  .kot-reasons-tile:hover,
+  .kot-products-section .product:hover,
+  .kot-shipping-item:hover,
+  .kot-community-highlight:hover {
+    transform: none !important;
+  }
+}
+
+/* =============================================================================
+   KOT BOUTIQUE v5 — Patrones, imágenes editoriales, animaciones suaves
+   ============================================================================= */
+
+/* Orbes decorativos (reutilizables) */
+.kot-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: kot-orb-drift 14s ease-in-out infinite;
+}
+
+.kot-orb--mint {
+  width: clamp(140px, 22vw, 220px);
+  height: clamp(140px, 22vw, 220px);
+  background: rgba(118, 189, 195, 0.45);
+}
+
+.kot-orb--rose {
+  width: clamp(120px, 18vw, 200px);
+  height: clamp(120px, 18vw, 200px);
+  background: rgba(255, 225, 227, 0.7);
+  animation-delay: -4s;
+}
+
+.kot-orb--vino {
+  width: clamp(100px, 16vw, 180px);
+  height: clamp(100px, 16vw, 180px);
+  background: rgba(122, 18, 48, 0.12);
+  animation-delay: -7s;
+}
+
+@keyframes kot-orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(12px, -18px) scale(1.06); }
+}
+
+/* Scroll reveal */
+@keyframes kot-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kot-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@supports (animation-timeline: view()) {
+  .kot-reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    animation: kot-reveal-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 28%;
+  }
+
+  .kot-reveal--delay {
+    animation-range: entry 8% cover 32%;
+  }
+}
+
+.kot-reasons-tile {
+  animation: kot-reveal-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 30%;
+}
+
+.kot-reasons-tile:nth-child(2) { animation-delay: 0.08s; }
+.kot-reasons-tile:nth-child(3) { animation-delay: 0.16s; }
+.kot-reasons-tile:nth-child(4) { animation-delay: 0.24s; }
+
+/* —— Marquee —— */
+.kot-marquee {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: 1.15rem 0;
+  background: linear-gradient(
+    90deg,
+    var(--kot-vino) 0%,
+    var(--kot-burgundy) 45%,
+    var(--kot-vino-mid) 100%
+  );
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kot-marquee__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(48px, 8vw, 96px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.kot-marquee__edge--left {
+  left: 0;
+  background: linear-gradient(90deg, var(--kot-vino) 0%, transparent 100%);
+}
+
+.kot-marquee__edge--right {
+  right: 0;
+  background: linear-gradient(270deg, var(--kot-vino-mid) 0%, transparent 100%);
+}
+
+.kot-marquee__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.kot-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  width: max-content;
+  padding-inline: 1rem;
+  animation: kot-marquee-scroll 38s linear infinite;
+}
+
+.kot-marquee__item {
+  flex-shrink: 0;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  font-weight: var(--kot-weight-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+
+.kot-marquee__sep {
+  flex-shrink: 0;
+  display: inline-block;
+  width: 1px;
+  height: 1.15em;
+  margin-inline: 0.15rem;
+  background: rgba(255, 255, 255, 0.38);
+  font-size: 0;
+  line-height: 0;
+}
+
+@keyframes kot-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* —— Experience (editorial + imágenes) —— */
+.kot-experience-section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: clamp(4rem, 9vw, 6.5rem) var(--kot-gutter);
+  background-color: var(--kot-cream);
+  background-image:
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 48px,
+      rgba(122, 18, 48, 0.03) 48px,
+      rgba(122, 18, 48, 0.03) 49px
+    ),
+    radial-gradient(ellipse 55% 50% at 0% 50%, rgba(202, 225, 231, 0.35), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 100% 20%, rgba(255, 225, 227, 0.5), transparent 58%);
+}
+
+.kot-experience-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: radial-gradient(circle at 1px 1px, rgba(122, 18, 48, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.kot-experience-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.kot-experience-ambient .kot-orb--mint { top: 8%; right: 6%; }
+.kot-experience-ambient .kot-orb--rose { bottom: 12%; left: 4%; }
+.kot-experience-ambient .kot-orb--vino { top: 40%; left: 42%; }
+
+.kot-experience-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  align-items: center;
+  max-width: var(--kot-max);
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .kot-experience-container {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+.kot-experience-gallery {
+  position: relative;
+  min-height: clamp(320px, 52vw, 520px);
+}
+
+.kot-experience-main {
+  position: relative;
+  margin: 0;
+  border-radius: var(--kot-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--kot-shadow-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.kot-experience-main__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: clamp(300px, 48vw, 480px);
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kot-experience-main:hover .kot-experience-main__img {
+  transform: scale(1.03);
+}
+
+.kot-experience-main__caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.25rem;
+  font-size: var(--kot-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kot-white);
+  background: linear-gradient(0deg, rgba(61, 49, 64, 0.55) 0%, transparent 100%);
+}
+
+.kot-experience-float {
+  position: absolute;
+  margin: 0;
+  padding: 0.35rem;
+  background: var(--kot-white);
+  border: 1px solid var(--kot-border-subtle);
+  border-radius: var(--kot-card-radius);
+  box-shadow: var(--kot-shadow-card);
+  animation: kot-float-card 5s ease-in-out infinite;
+}
+
+.kot-experience-float img {
+  display: block;
+  width: clamp(72px, 14vw, 110px);
+  height: auto;
+}
+
+.kot-experience-float--a {
+  top: 6%;
+  right: -4%;
+  animation-delay: 0s;
+  z-index: 2;
+}
+
+.kot-experience-float--b {
+  bottom: 18%;
+  left: -6%;
+  animation-delay: -1.5s;
+  z-index: 2;
+}
+
+.kot-experience-float--c {
+  bottom: 4%;
+  right: 8%;
+  animation-delay: -2.8s;
+  z-index: 3;
+}
+
+@keyframes kot-float-card {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+.kot-experience-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--kot-border-accent);
+  border-radius: var(--kot-btn-radius);
+  font-size: var(--kot-text-badge);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: var(--kot-letter-label);
+  text-transform: uppercase;
+  color: var(--kot-vino);
+}
+
+.kot-experience-title {
+  margin: 0 0 1.1rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: var(--kot-weight-display);
+  line-height: 1.12;
+  letter-spacing: var(--kot-letter-display);
+  color: var(--kot-text);
+}
+
+.kot-experience-title em {
+  font-style: italic;
+  color: var(--kot-vino);
+}
+
+.kot-experience-lead {
+  margin: 0 0 1.35rem;
+  font-size: var(--kot-text-base);
+  line-height: 1.75;
+  color: var(--kot-muted);
+  max-width: 42ch;
+}
+
+.kot-experience-quote {
+  margin: 0 0 1.5rem;
+  padding: 1.15rem 1.25rem;
+  border-left: 3px solid var(--kot-mint);
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 0 var(--kot-card-radius) var(--kot-card-radius) 0;
+}
+
+.kot-experience-quote p {
+  margin: 0;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--kot-vino);
+}
+
+.kot-experience-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.kot-experience-perks li {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--kot-border-subtle);
+  border-radius: var(--kot-btn-radius);
+  font-size: var(--kot-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--kot-text);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.kot-experience-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.85rem;
+  border-radius: var(--kot-btn-radius);
+  background: var(--kot-vino);
+  color: var(--kot-white) !important;
+  font-size: var(--kot-text-btn);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  box-shadow: 0 14px 32px rgba(122, 18, 48, 0.22);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kot-experience-cta:hover {
+  background: var(--kot-burgundy);
+  transform: translateY(-2px);
+}
+
+/* —— Razones: orbes + patrón más visible —— */
+.kot-reasons-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.kot-reasons-ambient .kot-orb--rose { top: 10%; right: 5%; }
+.kot-reasons-ambient .kot-orb--mint { bottom: 8%; left: 3%; }
+
+.kot-reasons-section .kot-reasons-pattern {
+  opacity: 0.35 !important;
+}
+
+/* —— Productos: galería mood —— */
+.kot-products-mood {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.kot-products-mood__item {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--kot-card-radius);
+  border: 1px solid var(--kot-border-subtle);
+  box-shadow: var(--kot-shadow-card);
+  aspect-ratio: 4 / 5;
+}
+
+.kot-products-mood__item--tall {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.kot-products-mood__item--wide {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 639px) {
+  .kot-products-mood {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kot-products-mood__item--wide {
+    grid-column: span 2;
+  }
+
+  .kot-products-mood__item--tall {
+    grid-row: span 1;
+  }
+}
+
+.kot-products-mood__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kot-products-mood__item:hover img {
+  transform: scale(1.06);
+}
+
+/* —— Comunidad: mosaico + patrón —— */
+.kot-community-section > .kot-community-pattern {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.25;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 40px,
+      rgba(122, 18, 48, 0.04) 40px,
+      rgba(122, 18, 48, 0.04) 41px
+    );
+}
+
+.kot-community-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 520px;
+  margin: 0 auto clamp(2rem, 4vw, 2.75rem);
+}
+
+@media (min-width: 720px) {
+  .kot-community-mosaic {
+    max-width: min(640px, 92%);
+    grid-template-columns: 1.1fr 1.4fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .kot-community-mosaic__item--a {
+    transform: translateY(8px);
+  }
+
+  .kot-community-mosaic__item--c {
+    transform: translateY(-6px);
+  }
+}
+
+.kot-community-mosaic__item {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--kot-card-radius);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--kot-shadow-card);
+}
+
+.kot-community-mosaic__item--b {
+  transform: translateY(12px);
+}
+
+.kot-community-mosaic__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 88px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.kot-community-mosaic__item:hover img {
+  transform: scale(1.05);
+}
+
+/* —— Rutina: fondo mint + badge —— */
+.kot-routine-section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: #f4fafb !important;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 72px,
+      rgba(118, 189, 195, 0.06) 72px,
+      rgba(118, 189, 195, 0.06) 73px
+    ),
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(202, 225, 231, 0.45), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(255, 225, 227, 0.35), transparent 58%) !important;
+}
+
+.kot-routine-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(circle at 1px 1px, rgba(118, 189, 195, 0.12) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.kot-routine-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.kot-routine-ambient .kot-orb--mint { top: 5%; left: 8%; }
+.kot-routine-ambient .kot-orb--vino { bottom: 10%; right: 6%; opacity: 0.35; }
+
+.kot-routine-header,
+.kot-routine-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.kot-routine-badge {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.42rem 0.95rem;
+  border: 1px solid rgba(118, 189, 195, 0.45);
+  border-radius: var(--kot-btn-radius);
+  font-size: var(--kot-text-badge);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: var(--kot-letter-label);
+  text-transform: uppercase;
+  color: var(--kot-vino);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.kot-routine-link {
+  animation: kot-reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 12% cover 28%;
+}
+
+.kot-routine-link:nth-child(odd) { animation-delay: 0.05s; }
+.kot-routine-link:nth-child(even) { animation-delay: 0.12s; }
+
+.kot-routine-face {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease !important;
+}
+
+.kot-routine-link:hover .kot-routine-face {
+  transform: translateY(-6px) scale(1.02) !important;
+}
+
+/* —— Envíos: patrón extra —— */
+.kot-shipping-section {
+  background-image:
+    repeating-linear-gradient(
+      -18deg,
+      transparent,
+      transparent 64px,
+      rgba(255, 225, 227, 0.25) 64px,
+      rgba(255, 225, 227, 0.25) 65px
+    ),
+    radial-gradient(ellipse 70% 55% at 8% 12%, rgba(118, 189, 195, 0.15), transparent 58%),
+    radial-gradient(ellipse 65% 50% at 94% 88%, rgba(255, 225, 227, 0.55), transparent 55%),
+    linear-gradient(180deg, var(--kot-white) 0%, var(--kot-paper-blush) 100%) !important;
+}
+
+/* —— Hero: micro brillo en iconos —— */
+.kot-hero__benefit-icon {
+  animation: kot-float-card 4.5s ease-in-out infinite;
+}
+
+.kot-hero__benefit:nth-child(2) .kot-hero__benefit-icon { animation-delay: -1.2s; }
+.kot-hero__benefit:nth-child(3) .kot-hero__benefit-icon { animation-delay: -2.4s; }
+
+/* Gutenberg ancho completo nuevas secciones */
+.wp-block-html:has(.kot-marquee),
+.wp-block-html:has(.kot-experience-section) {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-marquee__track,
+  .kot-orb,
+  .kot-experience-float,
+  .kot-hero__benefit-icon,
+  .kot-reasons-tile,
+  .kot-routine-link {
+    animation: none !important;
+  }
+
+  .kot-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .kot-experience-main:hover .kot-experience-main__img,
+  .kot-products-mood__item:hover img {
+    transform: none;
+  }
+}
+
+/* =============================================================================
+   KOT BEAUTY TYPE v6 — Tipografía más plena · sin iconos decorativos “IA”
+   ============================================================================= */
+
+.kot-hero,
+.kot-reasons-section,
+.kot-marquee,
+.kot-experience-section,
+.kot-products-section,
+.kot-community-section,
+.kot-shipping-section,
+.kot-routine-section,
+.kot-cta-section {
+  font-weight: var(--kot-weight-body);
+}
+
+.kot-hero h1.kot-hero__title,
+.kot-hero__title-line,
+.kot-reasons-title,
+.kot-products-title,
+.kot-community-title,
+.kot-shipping-heading,
+.kot-routine-heading,
+.kot-cta-title,
+.kot-experience-title,
+.kot-reasons-tile__title,
+.kot-community-highlight__title,
+.kot-shipping-item__title,
+.kot-footer__title,
+.kot-faq__question,
+.kot-pay__title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: var(--kot-weight-display) !important;
+  letter-spacing: var(--kot-letter-display) !important;
+  color: var(--kot-text) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.kot-hero__title-line--accent {
+  font-style: italic;
+  font-weight: var(--kot-weight-display-em) !important;
+}
+
+.kot-hero__subtitle,
+.kot-reasons-subtitle,
+.kot-products-subtitle,
+.kot-community-lead,
+.kot-shipping-lead,
+.kot-routine-note,
+.kot-cta-lead,
+.kot-experience-lead,
+.kot-reasons-tile__text,
+.kot-community-highlight__text,
+.kot-shipping-item__text {
+  font-weight: var(--kot-weight-body) !important;
+  color: var(--kot-muted) !important;
+  line-height: 1.72 !important;
+}
+
+.kot-hero__badge,
+.kot-reasons-badge,
+.kot-products-badge,
+.kot-community-badge,
+.kot-shipping-badge,
+.kot-experience-badge,
+.kot-routine-badge,
+.kot-cta-badge {
+  font-weight: var(--kot-weight-label) !important;
+}
+
+.kot-hero__benefits-eyebrow {
+  font-weight: 700 !important;
+  color: rgba(53, 42, 46, 0.55) !important;
+  letter-spacing: 0.16em !important;
+}
+
+.kot-hero__benefit-label {
+  font-weight: var(--kot-weight-body-strong) !important;
+  color: var(--kot-text) !important;
+}
+
+.kot-marquee__item {
+  font-family: var(--kot-font-body) !important;
+  font-weight: 600 !important;
+  font-size: clamp(0.8125rem, 1.8vw, 1rem) !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+
+.kot-community-highlight__title {
+  font-weight: 600 !important;
+}
+
+.kot-experience-quote p {
+  font-weight: 600 !important;
+}
+
+.kot-experience-perks li {
+  font-weight: 600 !important;
+}
+
+.kot-products-section .woocommerce-loop-product__title {
+  font-weight: 600 !important;
+}
+
+.kot-products-section .price {
+  font-weight: 700 !important;
+}
+
+/* =============================================================================
+   KOT FIX v7 — Experience full bleed · favoritos · envíos · newsletter
+   ============================================================================= */
+
+/* Experience: 100% ancho, imagen cover, sin iconos flotantes */
+.kot-experience-section {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--kot-cream) !important;
+  background-image: none !important;
+}
+
+@media (min-width: 900px) {
+  .kot-experience-section {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) !important;
+    min-height: clamp(520px, 58vh, 680px) !important;
+  }
+}
+
+.kot-experience-ambient,
+.kot-experience-pattern,
+.kot-experience-container,
+.kot-experience-gallery,
+.kot-experience-float,
+.kot-experience-main__caption {
+  display: none !important;
+}
+
+.kot-experience-visual {
+  position: relative;
+  width: 100%;
+  min-height: clamp(340px, 52vw, 100%);
+  margin: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .kot-experience-visual {
+    min-height: 100%;
+    height: 100%;
+  }
+}
+
+.kot-experience-visual__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(340px, 52vw, 560px);
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+@media (min-width: 900px) {
+  .kot-experience-visual__img {
+    min-height: 100%;
+  }
+}
+
+.kot-experience-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--kot-gutter) !important;
+  background: var(--kot-cream);
+}
+
+/* Favoritos: sin galería mood ni candados / badges de stock del tema */
+.kot-products-mood {
+  display: none !important;
+}
+
+.kot-products-section .kot-products-grid li.product .ct-woo-card-stock,
+.kot-products-section .kot-products-grid li.product .out-of-stock-badge,
+.kot-products-section .kot-products-grid li.product .product-stock-status,
+.kot-products-section .kot-products-grid li.product [class*="out-of-stock"],
+.kot-products-section .kot-products-grid li.product [class*="outofstock"]:not(li),
+.kot-products-section .kot-products-grid li.product [class*="stock-badge"],
+.kot-products-section .kot-products-grid li.product [class*="lock"],
+.kot-products-section .kot-products-grid li.product .sold-out,
+.kot-products-section .kot-products-grid li.product .soldout {
+  display: none !important;
+}
+
+/* Envío gratis: texto blanco legible sobre vino */
+.kot-shipping-item--free,
+.kot-shipping-item--free .kot-shipping-item__title,
+.kot-shipping-item--free .kot-shipping-item__text,
+.kot-shipping-item--free .kot-shipping-item__body,
+.kot-shipping-item--free:hover .kot-shipping-item__title,
+.kot-shipping-item--free:hover .kot-shipping-item__text {
+  color: var(--kot-white) !important;
+}
+
+.kot-shipping-item--free .kot-shipping-item__tag {
+  color: var(--kot-vino) !important;
+  background: var(--kot-white) !important;
+}
+
+.kot-shipping-item--free .kot-shipping-item__glyph {
+  color: var(--kot-white) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Newsletter / CTA: fondo cover completo + texto blanco */
+.kot-cta-section {
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: clamp(28rem, 72vh, 44rem) !important;
+  padding: clamp(3rem, 8vw, 5rem) var(--kot-gutter) !important;
+  overflow: hidden !important;
+  background-color: var(--kot-vino) !important;
+  background-image: none !important;
+}
+
+.kot-cta-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.kot-cta-bg__img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+.kot-cta-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(53, 42, 46, 0.35) 0%,
+    rgba(122, 18, 48, 0.55) 45%,
+    rgba(74, 12, 28, 0.72) 100%
+  ) !important;
+}
+
+.kot-cta-container {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: min(720px, 100%) !important;
+  margin: 0 auto !important;
+}
+
+.kot-cta-card {
+  background: rgba(61, 49, 64, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.kot-cta-title,
+.kot-cta-lead,
+.kot-cta-micro,
+.kot-cta-benefits__item {
+  color: var(--kot-white) !important;
+}
+
+.kot-cta-badge {
+  color: var(--kot-white) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.kot-cta-benefits__dot {
+  background: var(--kot-mint) !important;
+}
+
+.kot-cta-btn--ghost {
+  color: var(--kot-white) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  background: transparent !important;
+}
+
+.kot-cta-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--kot-white) !important;
+}
+
+/* =============================================================================
+   KOT IMAGES v8 — Ritual · Comunidad · Newsletter (fondos 2026-05)
+   ============================================================================= */
+
+/* Ritual: texto izquierda · modelo derecha */
+@media (min-width: 900px) {
+  .kot-experience-section {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr) !important;
+  }
+}
+
+.kot-experience-visual__img {
+  object-fit: cover !important;
+  object-position: 72% center !important;
+}
+
+@media (max-width: 899px) {
+  .kot-experience-visual__img {
+    object-position: center 28% !important;
+  }
+}
+
+/* Comunidad: fondo sakura cover */
+.kot-community-section {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  padding: clamp(3.75rem, 8vw, 6.25rem) clamp(1.25rem, 4vw, 2rem) !important;
+  background-color: var(--kot-paper-blush) !important;
+  background-image: none !important;
+}
+
+.kot-community-bg {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+.kot-community-bg__img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+.kot-community-bg__overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 250, 252, 0.92) 0%,
+    rgba(255, 245, 248, 0.78) 38%,
+    rgba(255, 240, 245, 0.45) 62%,
+    rgba(255, 235, 242, 0.2) 100%
+  ) !important;
+}
+
+.kot-community-pattern {
+  display: none !important;
+}
+
+.kot-community-mosaic {
+  display: none !important;
+}
+
+.kot-community-container {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.kot-community-layout {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+}
+
+.kot-community-note {
+  position: relative !important;
+  z-index: 1 !important;
+  color: rgba(53, 42, 46, 0.55) !important;
+}
+
+/* Newsletter: tarjeta izquierda · producto visible a la derecha */
+.kot-cta-section {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+.kot-cta-bg__img {
+  object-fit: cover !important;
+  object-position: 78% center !important;
+}
+
+.kot-cta-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(53, 42, 46, 0.55) 0%,
+    rgba(122, 18, 48, 0.35) 42%,
+    rgba(122, 18, 48, 0.08) 68%,
+    transparent 100%
+  ) !important;
+}
+
+.kot-cta-container {
+  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  max-width: min(520px, 100%) !important;
+  text-align: left !important;
+}
+
+.kot-cta-card {
+  text-align: left !important;
+}
+
+.kot-cta-title {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: none !important;
+}
+
+.kot-cta-lead,
+.kot-cta-micro {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.kot-cta-actions {
+  justify-content: flex-start !important;
+}
+
+.kot-cta-benefits {
+  justify-content: flex-start !important;
+}
+
+@media (max-width: 639px) {
+  .kot-cta-bg__img {
+    object-position: 65% center !important;
+  }
+
+  .kot-cta-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(53, 42, 46, 0.5) 0%,
+      rgba(122, 18, 48, 0.4) 55%,
+      rgba(122, 18, 48, 0.15) 100%
+    ) !important;
+  }
+
+  .kot-cta-container {
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+}
+
+/* =============================================================================
+   KOT FIX v9 — Marquee 100% · envío gratis imagen · comunidad · asesoría
+   ============================================================================= */
+
+/* Marquee: ancho completo, sin hueco inferior */
+.wp-block-html:has(.kot-marquee),
+.wp-block-group:has(.kot-marquee) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+.kot-marquee {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+/* Envío gratis: imagen de productos + contenido arriba, menos vacío */
+.kot-shipping-item--free {
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  min-height: 0 !important;
+  padding: clamp(1.15rem, 2.5vw, 1.45rem) !important;
+  background: var(--kot-vino) !important;
+}
+
+@media (min-width: 1080px) {
+  .kot-shipping-item--free {
+    min-height: 100% !important;
+    max-height: none !important;
+  }
+}
+
+.kot-shipping-item__visual {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+.kot-shipping-item__visual-img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 35% !important;
+}
+
+.kot-shipping-item__visual-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(122, 18, 48, 0.72) 0%,
+    rgba(109, 18, 40, 0.82) 55%,
+    rgba(74, 12, 28, 0.88) 100%
+  ) !important;
+}
+
+.kot-shipping-item--free .kot-shipping-item__glyph,
+.kot-shipping-item--free .kot-shipping-item__body {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.kot-shipping-item--free::before,
+.kot-shipping-item--free::after {
+  display: none !important;
+}
+
+/* Comunidad real: todo el texto en blanco */
+.kot-community-highlight--real .kot-community-highlight__title,
+.kot-community-highlight--real .kot-community-highlight__text,
+.kot-community-highlight--real .kot-community-highlight__mark {
+  color: var(--kot-white) !important;
+}
+
+.kot-community-highlight--real .kot-community-highlight__text {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.kot-community-highlight--real:hover .kot-community-highlight__title,
+.kot-community-highlight--real:hover .kot-community-highlight__text,
+.kot-community-highlight--real:hover .kot-community-highlight__mark {
+  color: var(--kot-white) !important;
+}
+
+/* Asesoría: panel más ancho + beneficios con iconos */
+.kot-cta-container {
+  max-width: min(620px, 52vw) !important;
+  width: 100% !important;
+}
+
+@media (min-width: 900px) {
+  .kot-cta-container {
+    max-width: min(680px, 48vw) !important;
+  }
+}
+
+.kot-cta-card {
+  padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1.75rem, 4vw, 2.75rem) !important;
+}
+
+.kot-cta-micro {
+  display: none !important;
+}
+
+.kot-cta-benefits {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.65rem 1rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  width: 100% !important;
+}
+
+@media (min-width: 640px) {
+  .kot-cta-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+.kot-cta-benefits__item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+  margin: 0 !important;
+  padding: 0.5rem 0 !important;
+  font-size: var(--kot-text-sm) !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--kot-white) !important;
+  text-align: left !important;
+}
+
+.kot-cta-benefits__ico {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 2.1rem !important;
+  height: 2.1rem !important;
+  border-radius: var(--kot-btn-radius) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: var(--kot-mint) !important;
+}
+
+.kot-cta-benefits__ico svg {
+  width: 1.05rem !important;
+  height: 1.05rem !important;
+}
+
+.kot-cta-benefits__label {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.kot-cta-benefits__dot {
+  display: none !important;
+}
+
+.kot-cta-benefits__item--soft .kot-cta-benefits__ico {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* =============================================================================
+   KOT HERO TITLE v10 — Título grande, estilo boutique editorial
+   ============================================================================= */
+
+.kot-hero h1.kot-hero__title {
+  font-family: var(--kot-font-display) !important;
+  font-weight: 600 !important;
+  font-size: clamp(2.75rem, 7vw + 0.25rem, 4.75rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: 0.015em !important;
+  color: var(--kot-text) !important;
+  margin: 0 0 clamp(1.1rem, 2.8vw, 1.65rem) !important;
+  max-width: 11ch;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .kot-hero h1.kot-hero__title {
+    font-size: clamp(3.25rem, 6.2vw + 0.5rem, 5.75rem) !important;
+    line-height: 0.98 !important;
+    max-width: 12ch;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kot-hero h1.kot-hero__title {
+    font-size: clamp(3.75rem, 5.5vw + 1rem, 6.85rem) !important;
+    max-width: 13ch;
+  }
+}
+
+@media (min-width: 1440px) {
+  .kot-hero h1.kot-hero__title {
+    font-size: clamp(4.25rem, 4.8vw + 1.25rem, 7.5rem) !important;
+  }
+}
+
+.kot-hero__title-line {
+  display: block !important;
+}
+
+.kot-hero__title-line:not(.kot-hero__title-line--accent) {
+  font-weight: 600 !important;
+  color: var(--kot-text) !important;
+}
+
+.kot-hero__title-line--accent {
+  margin-top: 0.08em !important;
+  padding-top: 0.02em !important;
+  font-size: 1.12em !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.025em !important;
+  line-height: 1.04 !important;
+  background: linear-gradient(
+    112deg,
+    var(--kot-burgundy-deep) 0%,
+    var(--kot-vino) 30%,
+    var(--kot-vino-mid) 52%,
+    #5a9fa5 78%,
+    var(--kot-mint) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
