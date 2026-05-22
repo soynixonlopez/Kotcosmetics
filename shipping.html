@@ -1,109 +1,87 @@
 <!-- KOT — Envíos | Pegar en bloque HTML. CSS: kot-global.css en WPCode -->
-<section class="kot-shipping-section" id="envios-panama" aria-labelledby="kot-shipping-heading">
-  <div class="kot-shipping-backdrop" aria-hidden="true"></div>
-
+<section class="kot-shipping-section kot-shipping-section--sym" id="envios-panama" aria-labelledby="kot-shipping-heading">
   <div class="kot-shipping-wrap">
-    <header class="kot-shipping-intro">
-      <p class="kot-shipping-eyebrow"><span class="kot-shipping-eyebrow__rule"></span> Envíos y pagos KOT</p>
+    <header class="kot-shipping-intro kot-reveal">
+      <span class="kot-shipping-badge">Envíos y pagos KOT</span>
       <h2 class="kot-shipping-heading" id="kot-shipping-heading">Compra fácil, paga seguro y recibe en Panamá</h2>
       <p class="kot-shipping-lead">
-        Envíos claros por zona, entrega nacional y métodos de pago confiables para tu rutina K-Beauty.
+        Opciones claras por zona, entrega nacional y métodos de pago confiables para tu rutina K-Beauty.
       </p>
     </header>
 
-    <div class="kot-shipping-board">
-      <article class="kot-shipping-item kot-shipping-item--free">
-        <div class="kot-shipping-item__visual" aria-hidden="true">
-          <img
-            class="kot-shipping-item__visual-img"
-            src="https://kotcosmetics.com/wp-content/uploads/2026/05/ChatGPT-Image-May-19-2026-02_14_57-AM.png"
-            alt=""
-            width="800"
-            height="1000"
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="kot-shipping-item__visual-overlay"></div>
-        </div>
-        <span class="kot-shipping-item__glyph" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="kot-shipping-item__ico">
-            <path d="M8 14h24v16a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V14z" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M8 17H5v14a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M17 24h8M20 21v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <div class="kot-sh-sym-grid kot-reveal" role="list">
+      <article class="kot-sh-card kot-sh-card--accent" role="listitem">
+        <span class="kot-sh-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 8h14v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 12v4M10 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </span>
-        <div class="kot-shipping-item__body">
-          <span class="kot-shipping-item__tag">Destacado</span>
-          <h3 class="kot-shipping-item__title">Envío gratis</h3>
-          <p class="kot-shipping-item__text">Desde $40 en compras para Panamá centro.</p>
-        </div>
+        <span class="kot-sh-card__tag">Destacado</span>
+        <h3 class="kot-sh-card__title">Envío gratis</h3>
+        <p class="kot-sh-card__text">Desde $40 en compras para Panamá centro.</p>
       </article>
 
-      <article class="kot-shipping-item kot-shipping-item--delivery">
-        <span class="kot-shipping-item__glyph" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="kot-shipping-item__ico">
-            <path d="M6 22h28l-3-12H14l-2 6H9l-3 6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <circle cx="14" cy="26" r="2.5" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="26" cy="26" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+      <article class="kot-sh-card" role="listitem">
+        <span class="kot-sh-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 13h13l-1.5-6H8L7 9H4l1 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="8.5" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="16.5" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
           </svg>
         </span>
-        <div class="kot-shipping-item__body">
-          <span class="kot-shipping-item__tag">Rápido</span>
-          <h3 class="kot-shipping-item__title">Delivery local</h3>
-          <p class="kot-shipping-item__text">Panamá centro desde $2.50.</p>
-        </div>
+        <span class="kot-sh-card__tag">Rápido</span>
+        <h3 class="kot-sh-card__title">Delivery local</h3>
+        <p class="kot-sh-card__text">Panamá centro desde $2.50.</p>
       </article>
 
-      <article class="kot-shipping-item kot-shipping-item--zone">
-        <span class="kot-shipping-item__glyph" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="kot-shipping-item__ico">
-            <path d="M10 12h20v18a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V12z" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M14 12v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M14 19h12M14 24h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <article class="kot-sh-card" role="listitem">
+        <span class="kot-sh-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 7h11v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 12h7M10 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </span>
-        <div class="kot-shipping-item__body">
-          <span class="kot-shipping-item__tag">Zona oeste</span>
-          <h3 class="kot-shipping-item__title">Chorrera y Arraiján</h3>
-          <p class="kot-shipping-item__text">Envíos desde $3.50.</p>
-        </div>
+        <span class="kot-sh-card__tag">Zona oeste</span>
+        <h3 class="kot-sh-card__title">Chorrera y Arraiján</h3>
+        <p class="kot-sh-card__text">Envíos desde $3.50.</p>
       </article>
 
-      <article class="kot-shipping-item kot-shipping-item--ferguson">
-        <span class="kot-shipping-item__glyph" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="kot-shipping-item__ico">
-            <path d="M8 16l12-7 12 7v12l-12 7-12-7V16z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M20 9v26M8 16l12 7 12-7" stroke="currentColor" stroke-width="1.5"/>
+      <article class="kot-sh-card" role="listitem">
+        <span class="kot-sh-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4 5 8v8l7 4 7-4V8l-7-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12 12v8M5 8l7 4 7-4" stroke="currentColor" stroke-width="1.5"/>
           </svg>
         </span>
-        <div class="kot-shipping-item__body">
-          <span class="kot-shipping-item__tag">Nacional</span>
-          <h3 class="kot-shipping-item__title">Transporte Ferguson</h3>
-          <p class="kot-shipping-item__text">Recibe tu paquete y paga el envío al recibir.</p>
-        </div>
+        <span class="kot-sh-card__tag">Nacional</span>
+        <h3 class="kot-sh-card__title">Transporte Ferguson</h3>
+        <p class="kot-sh-card__text">Recibe tu paquete y paga el envío al recibir.</p>
       </article>
 
-      <article class="kot-shipping-item kot-shipping-item--pay">
-        <span class="kot-shipping-item__glyph" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="kot-shipping-item__ico">
-            <rect x="6" y="10" width="28" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M6 16h28" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M11 24h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <article class="kot-sh-card kot-sh-card--pay" role="listitem">
+        <span class="kot-sh-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M3 10h18" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </span>
-        <div class="kot-shipping-item__body">
-          <span class="kot-shipping-item__tag">Pago seguro</span>
-          <h3 class="kot-shipping-item__title">Yappy y tarjetas</h3>
-          <p class="kot-shipping-item__text">Débito, crédito, Yappy y transferencia. Checkout protegido en la tienda.</p>
-          <ul class="kot-shipping-item__chips" aria-label="Métodos de pago">
-            <li>Yappy</li>
-            <li>Tarjeta</li>
-            <li>Transferencia</li>
-          </ul>
-        </div>
+        <span class="kot-sh-card__tag">Pago seguro</span>
+        <h3 class="kot-sh-card__title">Yappy y tarjetas</h3>
+        <p class="kot-sh-card__text">Débito, crédito, Yappy y transferencia. Checkout protegido en la tienda.</p>
+        <ul class="kot-sh-card__chips" aria-label="Métodos de pago">
+          <li>Yappy</li>
+          <li>Tarjeta</li>
+          <li>Transferencia</li>
+        </ul>
       </article>
     </div>
 
-    <p class="kot-shipping-note">Los costos pueden variar según zona. Métodos de pago según disponibilidad al finalizar tu compra.</p>
+    <p class="kot-shipping-note kot-reveal">
+      Los costos pueden variar según zona. Métodos de pago según disponibilidad al finalizar tu compra.
+    </p>
   </div>
 </section>

@@ -1,0 +1,25 @@
+<!--
+  KOT — KOT Magazine (3 últimas entradas) | magazine.html
+  CSS: kot-global.css en WPCode (sitio completo, una vez).
+  PHP: kot-magazine-snippet.php en Code Snippets (shortcode [kot_magazine]).
+  Orden home: hero → reasons → routine → marquee → magazine → experience → products → …
+-->
+<section class="kot-magazine-section" aria-labelledby="kot-magazine-heading">
+  <div class="kot-magazine-container">
+    <header class="kot-magazine-header kot-reveal">
+      <span class="kot-magazine-badge">KOT Magazine</span>
+      <h2 class="kot-magazine-title" id="kot-magazine-heading">Rutina, piel e inspiración K-Beauty</h2>
+      <p class="kot-magazine-subtitle">
+        Artículos pensados para ayudarte a entender tu piel, elegir mejor y armar una rutina que de verdad funcione — de la mano de KOT.
+      </p>
+    </header>
+
+    <div class="kot-magazine-grid kot-reveal">
+      [kot_magazine limit="3"]
+    </div>
+
+    <p class="kot-magazine-footer">
+      <a class="kot-magazine-all" href="https://kotcosmetics.com/blog/">Explorar KOT Magazine</a>
+    </p>
+  </div>
+</section>

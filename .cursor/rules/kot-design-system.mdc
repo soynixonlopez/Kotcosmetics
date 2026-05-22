@@ -1,0 +1,50 @@
+---
+description: Design system KOT Cosmetics — HTML modular + CSS premium para WordPress
+globs: "**/*.{html,css,php}"
+alwaysApply: false
+---
+
+# KOT Cosmetics — Reglas de diseño
+
+## Stack
+- HTML en bloques Gutenberg (`*.html`) + `kot-global.css` en WPCode (una vez)
+- PHP snippets: `kot-products-loop-snippet.php`, `kot-magazine-snippet.php`
+- Orden home: hero → reasons → marquee → routine → magazine → experience → products → community → shipping → whatsapp-cta → footer
+
+## Tipografía
+- Display: `Lora` (--kot-font-display) — títulos, leads editoriales
+- Body: `Manrope` (--kot-font-body) — UI, párrafos, botones
+- NO usar Inter, Poppins, Roboto ni fuentes fuera del sistema
+
+## Colores (solo variables --kot-*)
+- Vino/burgundy: `--kot-vino`, `--kot-burgundy`
+- Acento mint: `--kot-mint`, `--kot-turquoise`
+- Texto: `--kot-text`, `--kot-muted`
+- Superficies: `--kot-surface-cream`, `--kot-surface-blush`, `--kot-white`
+
+## Estilo premium (cosmética / agencia)
+- Mucho whitespace; escala fluida con `clamp()`
+- Sombras suaves: `--kot-shadow-card`, `--kot-shadow-elevated`
+- Radios mínimos (2–4px), NO bordes muy redondeados estilo startup
+- Badges: uppercase, `letter-spacing: var(--kot-letter-label)`
+- Hover: translateY(-2px a -5px), transiciones 300–500ms, easing `cubic-bezier(0.22, 1, 0.36, 1)`
+- Animación scroll: clase `.kot-reveal` (ya en CSS)
+- Referencias visuales: Aesop, Glossier, Sulwhasoo, Laneige — editorial K-Beauty
+
+## Convenciones HTML
+- Prefijo BEM: `kot-seccion__elemento--modificador`
+- Accesibilidad: `aria-labelledby`, `role="list"`, SVG decorativos con `aria-hidden="true"`
+- WhatsApp: `https://wa.me/50762770607` (+507 6277-0607)
+- Enlaces internos: URLs absolutas `https://kotcosmetics.com/...`
+
+## Prohibido
+- Gradientes genéricos purple/blue
+- Nuevos colores hardcodeados fuera de tokens
+- Títulos genéricos tipo "Welcome" o copy de plantilla IA
+- Añadir frameworks (Bootstrap, Tailwind) — CSS custom only
+
+## Al crear secciones nuevas
+1. Reutilizar tokens y patrones de secciones existentes
+2. Añadir estilos al final de `kot-global.css` bajo comentario de versión
+3. Mantener responsive mobile-first
+4. Probar contraste y `prefers-reduced-motion`

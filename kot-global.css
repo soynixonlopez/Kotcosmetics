@@ -1,9 +1,9 @@
 /* =============================================================================
    KOT COSMETICS — CSS GLOBAL (Home + páginas KOT)
    WordPress / WPCode: pegar TODO este archivo UNA vez (sitio completo).
-   HTML (home): hero → reasons → marquee → experience → products → community →
-         shipping → routine → whatsapp-cta → kot-footer · floating-wa.html
-   PHP: kot-products-loop-snippet.php
+   HTML (home): hero → reasons → routine → marquee → magazine → experience → products →
+         community → shipping → whatsapp-cta → kot-footer · floating-wa.html
+   PHP: kot-products-loop-snippet.php · kot-magazine-snippet.php
    ============================================================================= */
 @import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap");
 
@@ -131,7 +131,7 @@
   --kot-ft-ring: rgba(46, 38, 41, 0.14);
 }
 
-.kot-hero, .kot-reasons-section, .kot-marquee, .kot-experience-section,
+.kot-hero, .kot-reasons-section, .kot-marquee, .kot-magazine-section, .kot-experience-section,
 .kot-products-section, .kot-community-section, .kot-shipping-section,
 .kot-routine-section, .kot-cta-section, .kot-footer, .kot-faq, .kot-pay,
 .kot-wa-float-anchor {
@@ -6360,4 +6360,991 @@
   background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
+}
+
+/* =============================================================================
+   KOT v9 — Feedback cliente + premium agencia (May 2026)
+   Hero editorial · Razones strip · Magazine · Newsletter · Socials
+   ============================================================================= */
+
+/* —— Hero editorial (sin badge/título/beneficios) —— */
+.kot-hero--editorial {
+  --kot-copy-max: min(720px, 92vw);
+}
+
+.kot-hero--editorial .kot-hero__lead {
+  margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.35rem, 2.2vw + 0.85rem, 2.05rem);
+  font-weight: var(--kot-weight-display);
+  line-height: 1.48;
+  letter-spacing: 0.012em;
+  color: var(--kot-text);
+  max-width: min(52ch, 100%);
+  text-wrap: pretty;
+  border-left: 3px solid rgba(118, 189, 195, 0.55);
+  padding-left: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.kot-hero--editorial .kot-hero__overlay {
+  background: linear-gradient(
+    108deg,
+    rgba(255, 251, 252, 0.72) 0%,
+    rgba(255, 251, 252, 0.42) 38%,
+    rgba(255, 245, 247, 0.12) 62%,
+    transparent 78%
+  );
+}
+
+@media (min-width: 1024px) {
+  .kot-hero--editorial .kot-hero__lead {
+    font-size: clamp(1.55rem, 1.4vw + 1rem, 2.15rem);
+    line-height: 1.52;
+  }
+}
+
+@media (max-width: 767px) {
+  .kot-hero--editorial .kot-hero__copy {
+    text-align: left;
+    margin-inline: 0;
+  }
+
+  .kot-hero--editorial .kot-hero__lead {
+    border-left-width: 2px;
+    padding-left: 1rem;
+    font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+    line-height: 1.55;
+  }
+
+  .kot-hero--editorial .kot-hero__actions {
+    align-items: stretch;
+  }
+}
+
+/* —— Razones strip (horizontal, estilo mockup cliente) —— */
+.kot-reasons-section--strip {
+  padding-block: clamp(2.75rem, 6vw, 4.25rem);
+}
+
+.kot-reasons-header--strip {
+  max-width: none;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.kot-reasons-header--strip .kot-reasons-title {
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: var(--kot-letter-label);
+  text-transform: uppercase;
+  color: var(--kot-vino);
+}
+
+.kot-reasons-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 1.25rem);
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  list-style: none;
+  border-radius: var(--kot-card-radius);
+  border: 1px solid var(--kot-border-subtle);
+  background: var(--kot-white);
+  box-shadow: var(--kot-shadow-card);
+}
+
+@media (min-width: 640px) {
+  .kot-reasons-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .kot-reasons-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .kot-reasons-strip__item {
+    padding: clamp(1.75rem, 2.5vw, 2.25rem) clamp(1.25rem, 2vw, 1.5rem);
+    border-right: 1px solid var(--kot-border-subtle);
+  }
+
+  .kot-reasons-strip__item:last-child {
+    border-right: none;
+  }
+}
+
+.kot-reasons-strip__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.85rem, 2vw, 1.15rem);
+  text-align: center;
+}
+
+.kot-reasons-strip__img {
+  display: block;
+  width: clamp(4.5rem, 10vw, 5.75rem);
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kot-reasons-strip__item:hover .kot-reasons-strip__img {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.kot-reasons-strip__icon {
+  display: none;
+}
+
+.kot-reasons-strip__label {
+  font-family: var(--kot-font-display);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: var(--kot-weight-display);
+  line-height: 1.35;
+  color: var(--kot-vino-mid);
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+/* —— Comunidad: fila de redes —— */
+.kot-community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.kot-community-btn--ig,
+.kot-community-btn--tiktok,
+.kot-community-btn--fb {
+  font-size: var(--kot-text-btn);
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--kot-btn-radius);
+  min-height: 2.85rem;
+}
+
+.kot-community-btn--tiktok {
+  background: var(--kot-text);
+}
+
+.kot-community-btn--tiktok:hover {
+  background: #1a1518;
+}
+
+.kot-community-btn--fb {
+  background: #1877f2;
+  box-shadow: 0 12px 28px rgba(24, 119, 242, 0.22);
+}
+
+.kot-community-btn--fb:hover {
+  background: #1466d8;
+  box-shadow: 0 16px 36px rgba(24, 119, 242, 0.28);
+}
+
+/* —— CTA: newsletter —— */
+.kot-cta-newsletter {
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  padding-top: clamp(1.25rem, 3vw, 1.65rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.kot-cta-newsletter__label {
+  margin: 0 0 0.85rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: var(--kot-weight-display);
+  color: var(--kot-white);
+  letter-spacing: 0.02em;
+}
+
+.kot-cta-newsletter__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (min-width: 520px) {
+  .kot-cta-newsletter__row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+.kot-cta-newsletter__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kot-cta-newsletter__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 3.1rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--kot-btn-radius);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--kot-text);
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-btn);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kot-cta-newsletter__input:focus {
+  outline: none;
+  border-color: var(--kot-mint);
+  box-shadow: 0 0 0 3px rgba(118, 189, 195, 0.35);
+}
+
+.kot-cta-btn--subscribe {
+  flex-shrink: 0;
+  background: var(--kot-white) !important;
+  color: var(--kot-vino) !important;
+  border: none;
+  cursor: pointer;
+  font-family: var(--kot-font-body);
+  font-weight: var(--kot-weight-body-strong);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: var(--kot-text-badge);
+}
+
+.kot-cta-btn--subscribe:hover {
+  background: var(--kot-paper-blush) !important;
+  transform: translateY(-1px);
+}
+
+/* Fluent Forms dentro del CTA newsletter */
+.kot-cta-newsletter .fluentform,
+.kot-cta-newsletter .fluentform_wrapper {
+  margin: 0;
+}
+
+.kot-cta-newsletter .frm-fluent-form {
+  margin: 0;
+}
+
+.kot-cta-newsletter .ff-t-container,
+.kot-cta-newsletter .ff-el-group {
+  margin-bottom: 0 !important;
+}
+
+.kot-cta-newsletter .ff-el-form-hide_label .ff-el-input--label {
+  display: none;
+}
+
+.kot-cta-newsletter .ff-t-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (min-width: 520px) {
+  .kot-cta-newsletter .ff-t-cell,
+  .kot-cta-newsletter .ff-el-group--inline,
+  .kot-cta-newsletter .ff-el-input--content {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+}
+
+.kot-cta-newsletter input[type="email"],
+.kot-cta-newsletter .ff-el-form-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 3.1rem !important;
+  padding: 0.75rem 1.1rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: var(--kot-btn-radius) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: var(--kot-text) !important;
+  font-family: var(--kot-font-body) !important;
+  font-size: var(--kot-text-btn) !important;
+  box-shadow: none !important;
+}
+
+.kot-cta-newsletter input[type="email"]:focus,
+.kot-cta-newsletter .ff-el-form-control:focus {
+  outline: none !important;
+  border-color: var(--kot-mint) !important;
+  box-shadow: 0 0 0 3px rgba(118, 189, 195, 0.35) !important;
+}
+
+.kot-cta-newsletter .ff-btn-submit,
+.kot-cta-newsletter button[type="submit"] {
+  flex-shrink: 0;
+  min-height: 3.1rem !important;
+  padding: 0.9rem 1.65rem !important;
+  border: none !important;
+  border-radius: var(--kot-btn-radius) !important;
+  background: var(--kot-white) !important;
+  color: var(--kot-vino) !important;
+  font-family: var(--kot-font-body) !important;
+  font-weight: var(--kot-weight-body-strong) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  font-size: var(--kot-text-badge) !important;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.kot-cta-newsletter .ff-btn-submit:hover,
+.kot-cta-newsletter button[type="submit"]:hover {
+  background: var(--kot-paper-blush) !important;
+  transform: translateY(-1px);
+}
+
+.kot-cta-newsletter .ff-message-success {
+  margin-top: 0.75rem;
+  color: var(--kot-white);
+  font-size: var(--kot-text-sm);
+}
+
+.kot-cta-newsletter .ff-message-success,
+.kot-cta-newsletter .ff-message-error,
+.kot-cta-newsletter .error-text {
+  text-align: left;
+}
+
+.kot-cta-newsletter .ff-el-group--inline,
+.kot-cta-newsletter .ffc-inline-group {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+@media (min-width: 520px) {
+  .kot-cta-newsletter .ff-el-group--inline,
+  .kot-cta-newsletter .ffc-inline-group {
+    flex-direction: row !important;
+  }
+}
+
+/* =============================================================================
+   KOT — Fluent Forms (global + CTA oscuro)
+   Añadir clase CSS al formulario: kot-fluent-form
+   CTA newsletter: kot-fluent-form kot-fluent-form--cta
+   ============================================================================= */
+
+.kot-fluent-form.fluentform_wrapper,
+.kot-fluent-form .fluentform_wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.kot-fluent-form .frm-fluent-form,
+.kot-fluent-form form {
+  margin: 0;
+}
+
+.kot-fluent-form .ff-el-group,
+.kot-fluent-form .ff-t-container {
+  margin-bottom: 0 !important;
+}
+
+.kot-fluent-form .ff-el-input--label label {
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-sm);
+  font-weight: var(--kot-weight-body-strong);
+  color: var(--kot-text);
+  letter-spacing: 0.02em;
+}
+
+/* Input / email — estilo KOT (páginas claras) */
+.kot-fluent-form input[type="email"],
+.kot-fluent-form input[type="text"],
+.kot-fluent-form input[type="tel"],
+.kot-fluent-form textarea,
+.kot-fluent-form .ff-el-form-control {
+  width: 100%;
+  min-height: 3.1rem !important;
+  padding: 0.75rem 1.1rem !important;
+  border: 1px solid var(--kot-border-accent) !important;
+  border-radius: var(--kot-btn-radius) !important;
+  background: var(--kot-white) !important;
+  color: var(--kot-text) !important;
+  font-family: var(--kot-font-body) !important;
+  font-size: var(--kot-text-btn) !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kot-fluent-form input::placeholder,
+.kot-fluent-form .ff-el-form-control::placeholder {
+  color: rgba(53, 42, 46, 0.45);
+}
+
+.kot-fluent-form input:focus,
+.kot-fluent-form textarea:focus,
+.kot-fluent-form .ff-el-form-control:focus {
+  outline: none !important;
+  border-color: var(--kot-mint) !important;
+  box-shadow: 0 0 0 3px rgba(118, 189, 195, 0.28) !important;
+}
+
+/* Botón submit — estilo KOT primario */
+.kot-fluent-form .ff-btn-submit,
+.kot-fluent-form button[type="submit"],
+.kot-fluent-form .ff_submit_btn_wrapper button {
+  min-height: 3.1rem !important;
+  padding: 0.9rem 1.75rem !important;
+  border: none !important;
+  border-radius: var(--kot-btn-radius) !important;
+  background: var(--kot-vino) !important;
+  color: var(--kot-white) !important;
+  font-family: var(--kot-font-body) !important;
+  font-weight: var(--kot-weight-body-strong) !important;
+  font-size: var(--kot-text-btn) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(122, 18, 48, 0.18) !important;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kot-fluent-form .ff-btn-submit:hover,
+.kot-fluent-form button[type="submit"]:hover {
+  background: var(--kot-burgundy) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 36px rgba(122, 18, 48, 0.22) !important;
+}
+
+/* Layout inline: email + botón en fila */
+.kot-fluent-form .ff-el-group--inline,
+.kot-fluent-form .ffc-inline-group,
+.kot-fluent-form .ff-t-cell {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+@media (min-width: 520px) {
+  .kot-fluent-form .ff-el-group--inline,
+  .kot-fluent-form .ffc-inline-group,
+  .kot-fluent-form .ff-t-cell {
+    flex-direction: row !important;
+    align-items: stretch;
+  }
+
+  .kot-fluent-form .ff-el-group--inline .ff-el-input,
+  .kot-fluent-form .ffc-inline-group .ff-el-input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .kot-fluent-form .ff_submit_btn_wrapper,
+  .kot-fluent-form .ff-el-group--inline .ff_submit_btn_wrapper {
+    flex-shrink: 0;
+  }
+}
+
+/* Variante CTA (fondo oscuro / newsletter) */
+.kot-fluent-form--cta .ff-btn-submit,
+.kot-fluent-form--cta button[type="submit"],
+.kot-cta-newsletter .ff-btn-submit,
+.kot-cta-newsletter button[type="submit"] {
+  background: var(--kot-white) !important;
+  color: var(--kot-vino) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  font-size: var(--kot-text-badge) !important;
+  box-shadow: none !important;
+}
+
+.kot-fluent-form--cta .ff-btn-submit:hover,
+.kot-fluent-form--cta button[type="submit"]:hover,
+.kot-cta-newsletter .ff-btn-submit:hover,
+.kot-cta-newsletter button[type="submit"]:hover {
+  background: var(--kot-paper-blush) !important;
+  box-shadow: none !important;
+}
+
+.kot-fluent-form--cta input[type="email"],
+.kot-fluent-form--cta .ff-el-form-control,
+.kot-cta-newsletter input[type="email"],
+.kot-cta-newsletter .ff-el-form-control {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+}
+
+.kot-fluent-form--cta .ff-message-success,
+.kot-fluent-form--cta .ff-message-error {
+  color: var(--kot-white);
+  font-size: var(--kot-text-sm);
+}
+
+.kot-fluent-form .ff-message-success,
+.kot-fluent-form .ff-message-error {
+  margin-top: 0.75rem;
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-sm);
+}
+
+.kot-fluent-form .ff-el-is-error .ff-el-form-control {
+  border-color: var(--kot-coral) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-fluent-form .ff-btn-submit:hover,
+  .kot-cta-newsletter .ff-btn-submit:hover {
+    transform: none;
+  }
+}
+
+/* —— KOT Magazine —— */
+.kot-magazine-section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--kot-gutter);
+  background: linear-gradient(180deg, var(--kot-surface-pure) 0%, var(--kot-surface-blush) 100%);
+}
+
+.kot-magazine-container {
+  width: 100%;
+  max-width: var(--kot-max);
+  margin: 0 auto;
+}
+
+.kot-magazine-header {
+  text-align: center;
+  max-width: 38rem;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.kot-magazine-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--kot-border-accent);
+  border-radius: var(--kot-btn-radius);
+  font-size: var(--kot-text-badge);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: var(--kot-letter-label);
+  text-transform: uppercase;
+  color: var(--kot-vino);
+}
+
+.kot-magazine-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: var(--kot-weight-display);
+  letter-spacing: var(--kot-letter-display);
+  line-height: 1.12;
+  color: var(--kot-text);
+}
+
+.kot-magazine-subtitle {
+  margin: 0;
+  font-size: var(--kot-text-base);
+  line-height: var(--kot-leading-body);
+  color: var(--kot-muted);
+}
+
+.kot-magazine-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+@media (min-width: 720px) {
+  .kot-magazine-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.kot-magazine-card {
+  margin: 0;
+  height: 100%;
+}
+
+.kot-magazine-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none !important;
+  color: inherit;
+  border-radius: var(--kot-card-radius);
+  border: 1px solid var(--kot-border-subtle);
+  background: var(--kot-white);
+  overflow: hidden;
+  box-shadow: var(--kot-shadow-card);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.kot-magazine-card__link:hover {
+  transform: translateY(-5px);
+  border-color: var(--kot-border-accent);
+  box-shadow: var(--kot-shadow-elevated);
+}
+
+.kot-magazine-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--kot-pink-soft);
+}
+
+.kot-magazine-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kot-magazine-card__link:hover .kot-magazine-card__img {
+  transform: scale(1.04);
+}
+
+.kot-magazine-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(1.15rem, 2.5vw, 1.45rem);
+}
+
+.kot-magazine-card__date {
+  margin-bottom: 0.55rem;
+  font-size: var(--kot-text-xs);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kot-vino-mid);
+}
+
+.kot-magazine-card__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: var(--kot-weight-display);
+  line-height: 1.28;
+  color: var(--kot-text);
+}
+
+.kot-magazine-card__excerpt {
+  margin: 0 0 1rem;
+  font-size: var(--kot-text-sm);
+  line-height: 1.6;
+  color: var(--kot-muted);
+  flex: 1;
+}
+
+.kot-magazine-card__more {
+  font-size: var(--kot-text-badge);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kot-vino);
+}
+
+.kot-magazine-footer {
+  margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+  text-align: center;
+}
+
+.kot-magazine-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border: 1px solid var(--kot-border-accent);
+  border-radius: var(--kot-btn-radius);
+  font-family: var(--kot-font-body);
+  font-size: var(--kot-text-btn);
+  font-weight: var(--kot-weight-body-strong);
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  color: var(--kot-vino) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.kot-magazine-all:hover {
+  background: var(--kot-paper-blush);
+  border-color: var(--kot-vino);
+}
+
+.kot-magazine-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--kot-muted);
+  font-size: var(--kot-text-base);
+}
+
+/* —— Logo header (aplicar en tema WP) —— */
+.kot-header-logo img,
+.custom-logo,
+.site-logo img {
+  max-height: clamp(3.25rem, 5vw, 4.5rem) !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* —— Premium: refinamiento global —— */
+.kot-experience-section,
+.kot-products-section,
+.kot-shipping-section {
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-reasons-strip__item:hover .kot-reasons-strip__img,
+  .kot-magazine-card__link:hover,
+  .kot-magazine-card__link:hover .kot-magazine-card__img {
+    transform: none;
+  }
+}
+
+/* =============================================================================
+   KOT v11 — Envíos simétrico (sin imagen · grid 2×2 + pago)
+   ============================================================================= */
+
+.kot-shipping-section--sym {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3.5rem, 8vw, 6rem) var(--kot-gutter);
+  background: linear-gradient(180deg, var(--kot-white) 0%, var(--kot-surface-cream) 100%);
+  overflow-x: clip;
+}
+
+.kot-shipping-section--sym .kot-shipping-backdrop {
+  display: none;
+}
+
+.kot-shipping-section--sym::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--kot-border-accent) 20%,
+    var(--kot-mint) 50%,
+    var(--kot-border-accent) 80%,
+    transparent 100%
+  );
+  opacity: 0.65;
+}
+
+.kot-shipping-section--sym .kot-shipping-wrap {
+  max-width: var(--kot-max);
+  margin: 0 auto;
+}
+
+.kot-shipping-section--sym .kot-shipping-intro {
+  max-width: 42rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.kot-shipping-section--sym .kot-shipping-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--kot-border-accent);
+  font-size: var(--kot-text-badge);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: var(--kot-letter-label);
+  text-transform: uppercase;
+  color: var(--kot-vino);
+}
+
+.kot-shipping-section--sym .kot-shipping-heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  font-weight: var(--kot-weight-display);
+  letter-spacing: var(--kot-letter-display);
+  line-height: 1.12;
+  color: var(--kot-text);
+}
+
+.kot-shipping-section--sym .kot-shipping-lead {
+  margin: 0;
+  font-size: var(--kot-text-base);
+  line-height: var(--kot-leading-body);
+  color: var(--kot-muted);
+}
+
+/* Grid simétrico */
+.kot-sh-sym-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.85rem, 2vw, 1.15rem);
+}
+
+@media (min-width: 640px) {
+  .kot-sh-sym-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kot-sh-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: clamp(11.5rem, 22vw, 13.5rem);
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--kot-border-subtle);
+  border-radius: var(--kot-card-radius);
+  background: var(--kot-white);
+  box-shadow: var(--kot-shadow-card);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.kot-sh-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--kot-border-accent);
+  box-shadow: var(--kot-shadow-elevated);
+}
+
+.kot-sh-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--kot-border-subtle);
+  color: var(--kot-vino);
+}
+
+.kot-sh-card__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.kot-sh-card__tag {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  font-size: var(--kot-text-badge);
+  font-weight: var(--kot-weight-label);
+  letter-spacing: var(--kot-letter-label);
+  text-transform: uppercase;
+  color: var(--kot-vino-mid);
+}
+
+.kot-sh-card__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--kot-font-display);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: var(--kot-weight-display);
+  line-height: 1.25;
+  color: var(--kot-text);
+}
+
+.kot-sh-card__text {
+  margin: 0;
+  font-size: var(--kot-text-sm);
+  line-height: 1.55;
+  color: var(--kot-muted);
+  max-width: 26ch;
+}
+
+/* Destacado — mismo tamaño, acento vino */
+.kot-sh-card--accent {
+  background: linear-gradient(
+    165deg,
+    var(--kot-vino) 0%,
+    var(--kot-burgundy) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.kot-sh-card--accent:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 20px 48px rgba(122, 18, 48, 0.2);
+}
+
+.kot-sh-card--accent .kot-sh-card__icon {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--kot-white);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.kot-sh-card--accent .kot-sh-card__tag {
+  color: var(--kot-white);
+  opacity: 0.85;
+}
+
+.kot-sh-card--accent .kot-sh-card__title,
+.kot-sh-card--accent .kot-sh-card__text {
+  color: var(--kot-white);
+}
+
+.kot-sh-card--accent .kot-sh-card__text {
+  opacity: 0.9;
+}
+
+/* Pago — fila completa centrada */
+.kot-sh-card--pay {
+  grid-column: 1 / -1;
+  min-height: auto;
+  padding-bottom: clamp(1.65rem, 3vw, 2rem);
+}
+
+.kot-sh-card--pay .kot-sh-card__icon {
+  border-color: rgba(118, 189, 195, 0.4);
+  color: var(--kot-vino);
+  background: rgba(118, 189, 195, 0.12);
+}
+
+.kot-sh-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kot-sh-card__chips li {
+  padding: 0.38rem 0.85rem;
+  border: 1px solid var(--kot-border-subtle);
+  font-size: var(--kot-text-xs);
+  font-weight: var(--kot-weight-body-strong);
+  letter-spacing: 0.03em;
+  color: var(--kot-vino);
+  background: var(--kot-surface-blush);
+}
+
+.kot-shipping-section--sym .kot-shipping-note {
+  margin-top: clamp(1.75rem, 3.5vw, 2.25rem);
+  padding-top: 0;
+  border-top: none;
+  text-align: center;
+  font-size: var(--kot-text-xs);
+  color: var(--kot-muted);
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kot-sh-card:hover {
+    transform: none;
+  }
 }
